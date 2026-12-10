@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
-  <rect width="800" height="500" fill="#EEF2EE"/>
+  <rect width="800" height="500" fill="#EAE6DE"/>
   <rect x="70" y="60" width="660" height="380" rx="20" fill="#DCE5DD"/>
   <rect x="120" y="120" width="240" height="260" rx="8" fill="#253549"/>
   <rect x="145" y="150" width="50" height="55" rx="4" fill="#F7F5F0"/>
@@ -8,7 +8,7 @@
   <rect x="145" y="230" width="50" height="55" rx="4" fill="#F7F5F0"/>
   <rect x="215" y="230" width="50" height="55" rx="4" fill="#F7F5F0"/>
   <rect x="285" y="230" width="50" height="55" rx="4" fill="#F7F5F0"/>
-  <rect x="390" y="160" width="280" height="220" rx="8" fill="#3B6E5C"/>
+  <rect x="390" y="160" width="280" height="220" rx="8" fill="#226192"/>
   <rect x="420" y="190" width="90" height="70" rx="4" fill="#E8EFEA"/>
   <rect x="540" y="190" width="90" height="70" rx="4" fill="#E8EFEA"/>
   <rect x="420" y="285" width="210" height="60" rx="4" fill="#264B3E"/>

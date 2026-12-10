@@ -14,7 +14,7 @@ export default function OpenGraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "64px",
-          backgroundColor: "#faf8f4",
+          backgroundColor: "#eae6de",
           color: "#16222f",
           fontFamily: "sans-serif",
         }}
@@ -25,7 +25,7 @@ export default function OpenGraphImage() {
               width: "56px",
               height: "56px",
               borderRadius: "14px",
-              backgroundColor: "#245c4b",
+              backgroundColor: "#226192",
               color: "#ffffff",
               display: "flex",
               alignItems: "center",
@@ -43,7 +43,7 @@ export default function OpenGraphImage() {
           <div style={{ fontSize: "54px", fontWeight: 700, lineHeight: 1.15 }}>
             Find Your People. Find Your Place. Live with Trust.
           </div>
-          <div style={{ fontSize: "26px", color: "#4c5864" }}>
+          <div style={{ fontSize: "26px", color: "#3f4b57" }}>
             Flatmate matching, verified rental and sale properties, and shared-living tools.
           </div>
         </div>
@@ -53,8 +53,8 @@ export default function OpenGraphImage() {
             display: "flex",
             gap: "24px",
             fontSize: "20px",
-            color: "#245c4b",
-            fontWeight: 600,
+            color: "#226192",
+            fontWeight: 700,
           }}
         >
           <span>People + Place Matching</span>

@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
-  <rect width="800" height="500" fill="#EDF2EF"/>
+  <rect width="800" height="500" fill="#EAE6DE"/>
   <rect x="80" y="70" width="640" height="360" rx="20" fill="#D9E4DD"/>
   <rect x="120" y="110" width="560" height="140" rx="12" fill="#F9F7F2"/>
-  <rect x="150" y="135" width="140" height="90" rx="8" fill="#2B5B4E"/>
-  <rect x="315" y="135" width="140" height="90" rx="8" fill="#4E836F"/>
+  <rect x="150" y="135" width="140" height="90" rx="8" fill="#226192"/>
+  <rect x="315" y="135" width="140" height="90" rx="8" fill="#BAD62C"/>
   <rect x="480" y="135" width="170" height="90" rx="8" fill="#1E293B"/>
-  <rect x="120" y="275" width="560" height="115" rx="12" fill="#2B5B4E"/>
+  <rect x="120" y="275" width="560" height="115" rx="12" fill="#226192"/>
   <text x="150" y="340" font-family="system-ui, sans-serif" font-size="22" font-weight="600" fill="#F9F7F2">Spacious Balcony &amp; Terrace View</text>
 </svg>

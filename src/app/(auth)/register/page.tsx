@@ -56,7 +56,7 @@ export default function RegisterPage() {
       <div className="w-full max-w-md space-y-6">
         <div className="text-center space-y-2">
           <Link href="/" className="inline-flex items-center gap-2">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#245c4b] text-white">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#226192] text-white">
               <Compass className="h-5 w-5" />
             </div>
             <span className="text-xl font-semibold">NestCircle</span>
@@ -127,7 +127,7 @@ export default function RegisterPage() {
             </div>
 
             {error && (
-              <div className="flex items-start gap-2 rounded-lg border border-[#fecdca] bg-[#fef3f2] p-3 text-xs text-[#b42318]">
+              <div className="flex items-start gap-2 rounded-lg border border-[#fecdca] bg-[#fef3f2] p-3 text-xs text-[#cb0e31]">
                 <ShieldAlert className="h-4 w-4 shrink-0 mt-0.5" />
                 <span>{error}</span>
               </div>
@@ -140,7 +140,7 @@ export default function RegisterPage() {
 
           <p className="text-center text-xs text-[#5a6672]">
             Already have an account?{" "}
-            <Link href="/login" className="font-medium text-[#245c4b] hover:underline">
+            <Link href="/login" className="font-medium text-[#226192] hover:underline">
               Sign in
             </Link>
           </p>

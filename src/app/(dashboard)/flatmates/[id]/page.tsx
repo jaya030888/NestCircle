@@ -92,7 +92,7 @@ export default async function FlatmateProfilePage({
         </div>
 
         {safeProfile.short_intro && (
-          <p className="text-sm text-[#3f4b57] bg-[#faf8f4] border border-[#e3ddd1] rounded-lg p-3.5">
+          <p className="text-sm text-[#3f4b57] bg-[#faf8f4] border border-[#dcd6ca] rounded-lg p-3.5">
             {safeProfile.short_intro}
           </p>
         )}
@@ -109,7 +109,7 @@ export default async function FlatmateProfilePage({
           ].map((item) => (
             <div
               key={item.label}
-              className="rounded-lg border border-[#e3ddd1] bg-white p-3"
+              className="rounded-lg border border-[#dcd6ca] bg-white p-3"
             >
               <p className="text-[#5a6672]">{item.label}</p>
               <p className="font-semibold text-[#16222f] mt-0.5">{item.value}</p>
@@ -118,9 +118,9 @@ export default async function FlatmateProfilePage({
         </div>
 
         {/* Verification Badges */}
-        <div className="border-t border-[#e3ddd1] pt-4 space-y-2">
+        <div className="border-t border-[#dcd6ca] pt-4 space-y-2">
           <div className="flex items-center gap-2 text-xs font-semibold">
-            <ShieldCheck className="h-4 w-4 text-[#245c4b]" />
+            <ShieldCheck className="h-4 w-4 text-[#226192]" />
             Verification Status{" "}
             {ver.is_simulated && (
               <Badge variant="warning">Simulated Demo Verification</Badge>
@@ -158,9 +158,9 @@ export default async function FlatmateProfilePage({
 
           <div className="grid gap-3 sm:grid-cols-4 text-xs">
             {Object.entries(match.breakdown).map(([k, val]) => (
-              <div key={k} className="rounded-lg bg-[#faf8f4] border border-[#e3ddd1] p-3">
+              <div key={k} className="rounded-lg bg-[#faf8f4] border border-[#dcd6ca] p-3">
                 <p className="text-[#5a6672] capitalize">{k}</p>
-                <p className="text-base font-semibold text-[#245c4b]">{val}%</p>
+                <p className="text-base font-semibold text-[#226192]">{val}%</p>
               </div>
             ))}
           </div>
@@ -177,7 +177,7 @@ export default async function FlatmateProfilePage({
             {references.map((r) => (
               <div
                 key={r.id}
-                className="rounded-lg border border-[#e3ddd1] bg-[#faf8f4] p-3 text-xs space-y-1"
+                className="rounded-lg border border-[#dcd6ca] bg-[#faf8f4] p-3 text-xs space-y-1"
               >
                 <div className="flex items-center justify-between">
                   <span className="font-semibold">{r.author_name ?? "Member"}</span>

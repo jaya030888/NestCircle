@@ -1,12 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-
-export const metadata: Metadata = {
-  title: "Dashboard",
-  description:
-    "View your top combined flatmate and property recommendations, compatible flatmates, and rental matches.",
-  robots: { index: false, follow: false },
-};
 import {
   ArrowRight,
   Bot,
@@ -24,6 +17,13 @@ import { PropertyMatchingService } from "@/modules/matching/property-matching.se
 import { CombinedRecommendationService } from "@/modules/recommendations/combined-recommendation.service";
 import { Badge, Button, Card } from "@/components/ui/primitives";
 import { formatINR, formatLabel } from "@/lib/utils/format";
+
+export const metadata: Metadata = {
+  title: "Dashboard",
+  description:
+    "View your top combined flatmate and property recommendations, compatible flatmates, and rental matches.",
+  robots: { index: false, follow: false },
+};
 
 export default async function DashboardPage() {
   const session = await requireSession();
@@ -57,36 +57,40 @@ export default async function DashboardPage() {
         .slice(0, 3)
     : [];
   const combinedRecs = userBundle
-    ? combinedEngine
-        .generateRecommendations(userBundle, propPrefs, candidates, properties, {
-          limit: 2,
-        })
+    ? combinedEngine.generateRecommendations(
+        userBundle,
+        propPrefs,
+        candidates,
+        properties,
+        { limit: 2 }
+      )
     : [];
 
   const profile = userBundle?.profile ?? session.profile;
+  const topRec = combinedRecs[0] ?? null;
 
   return (
     <div className="space-y-6">
-      {/* Welcome Header */}
+      {/* Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="text-2xl font-semibold tracking-tight">
-              Welcome back, {profile?.full_name.split(" ")[0] ?? "Friend"}
+            <h1 className="text-2xl font-bold tracking-tight">
+              Hi, {profile?.full_name.split(" ")[0] ?? "Friend"}
             </h1>
-            {session.isDemoMode && <Badge variant="warning">Demo Mode</Badge>}
+            {session.isDemoMode && <Badge variant="coral">Demo Mode</Badge>}
           </div>
-          <p className="text-sm text-[#5a6672] mt-1">
-            {profile?.preferred_city} • Budget {formatINR(profile?.budget_min ?? 0)}–
-            {formatINR(profile?.budget_max ?? 0)} •{" "}
+          <p className="text-sm text-[#4e5a66] mt-0.5">
+            {profile?.preferred_city} | Budget {formatINR(profile?.budget_min ?? 0)} to{" "}
+            {formatINR(profile?.budget_max ?? 0)} |{" "}
             {formatLabel(profile?.role ?? "flat_seeker")}
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
           <Link href="/ai-assistant">
             <Button variant="outline" size="sm">
-              <Bot className="h-4 w-4" />
-              Hinglish AI Assistant
+              <Bot className="h-4 w-4" aria-hidden="true" />
+              Hinglish AI
             </Button>
           </Link>
           <Link href="/onboarding">
@@ -95,98 +99,137 @@ export default async function DashboardPage() {
         </div>
       </div>
 
-      {/* Prominent Combined Recommendations (People + Place) */}
-      <section className="space-y-3">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <Sparkles className="h-5 w-5 text-[#245c4b]" />
-            <h2 className="text-lg font-semibold">
-              Top Combined Recommendations (People + Place)
-            </h2>
+      {/* Bento Hero Grid */}
+      <div className="grid gap-5 lg:grid-cols-12">
+        {/* Featured Deep Editorial Blue Combined Match Card */}
+        <div className="lg:col-span-7 rounded-2xl bg-[#226192] p-6 text-white shadow-sm flex flex-col justify-between space-y-5">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <Sparkles className="h-5 w-5 text-[#bad62c]" aria-hidden="true" />
+              <h2 className="text-base font-semibold">Top Combined Match</h2>
+            </div>
+            <Link
+              href="/recommendations"
+              className="text-xs font-medium text-white/90 hover:text-white inline-flex items-center gap-1"
+            >
+              View all <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
           </div>
-          <Link
-            href="/recommendations"
-            className="text-xs font-medium text-[#245c4b] hover:underline flex items-center gap-1"
-          >
-            View all <ArrowRight className="h-3.5 w-3.5" />
-          </Link>
+
+          {topRec ? (
+            <>
+              <div className="space-y-2">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <p className="text-xl font-bold">
+                    {topRec.partners.map((p) => p.candidate.profile.full_name).join(" + ")}
+                  </p>
+                  <span className="rounded-md bg-[#bad62c] px-2.5 py-0.5 font-mono text-xs font-bold text-[#16222f]">
+                    {topRec.combinedScore}% Combined
+                  </span>
+                </div>
+                <p className="text-sm text-white/85">{topRec.property.property.title}</p>
+              </div>
+
+              <div className="grid grid-cols-3 gap-3 rounded-xl bg-white/10 p-3.5 text-center">
+                <div>
+                  <p className="text-[11px] text-white/75">Your Share</p>
+                  <p className="font-mono text-base font-bold text-[#ef8557]">
+                    {formatINR(topRec.userShare)}
+                  </p>
+                </div>
+                <div>
+                  <p className="text-[11px] text-white/75">Flatmate Fit</p>
+                  <p className="font-mono text-base font-bold">{topRec.flatmateScore}%</p>
+                </div>
+                <div>
+                  <p className="text-[11px] text-white/75">Property Fit</p>
+                  <p className="font-mono text-base font-bold">{topRec.propertyScore}%</p>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <p className="text-xs text-white/85 max-w-md">
+                  {topRec.propertyExplanation}
+                </p>
+                <Link href={`/properties/${topRec.property.property.id}`}>
+                  <Button size="sm" variant="coral">
+                    Inspect Place
+                  </Button>
+                </Link>
+              </div>
+            </>
+          ) : (
+            <p className="text-sm text-white/85">
+              Complete your preferences in NestCircle AI or Onboarding to unlock combined
+              People + Place matches.
+            </p>
+          )}
         </div>
 
-        {combinedRecs.length === 0 ? (
-          <Card className="p-6 text-sm text-[#5a6672]">
-            Complete your preferences in{" "}
-            <Link href="/ai-assistant" className="text-[#245c4b] underline">
-              NestCircle AI
-            </Link>{" "}
-            or{" "}
-            <Link href="/onboarding" className="text-[#245c4b] underline">
-              Profile Onboarding
-            </Link>{" "}
-            to unlock combined flatmate + property recommendations.
-          </Card>
-        ) : (
-          <div className="grid gap-4 lg:grid-cols-2">
-            {combinedRecs.map((rec) => (
-              <Card key={rec.id} className="p-5 space-y-4">
-                <div className="flex items-start justify-between gap-3">
-                  <div>
-                    <Badge variant="primary">
-                      {rec.combinedScore}% Combined Match
-                    </Badge>
-                    <h3 className="mt-2 text-base font-semibold">
-                      {rec.partners.map((p) => p.candidate.profile.full_name).join(" + ")}
-                    </h3>
-                    <p className="text-xs text-[#5a6672]">
-                      with {rec.property.property.title}
-                    </p>
-                  </div>
-                  <div className="text-right shrink-0">
-                    <p className="text-base font-semibold text-[#245c4b]">
-                      {formatINR(rec.userShare)}/mo
-                    </p>
-                    <p className="text-[11px] text-[#5a6672]">
-                      your share of {formatINR(rec.totalRent)}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="rounded-lg bg-[#faf8f4] border border-[#e3ddd1] p-3 text-xs space-y-1.5">
-                  <p className="text-[#16222f]">{rec.compatibilityExplanation}</p>
-                  <p className="text-[#4c5864]">{rec.propertyExplanation}</p>
-                </div>
-
-                <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-                  <div className="flex gap-2 text-xs text-[#5a6672]">
-                    <span>Flatmate: {rec.flatmateScore}%</span>
-                    <span>•</span>
-                    <span>Property: {rec.propertyScore}%</span>
-                    <span>•</span>
-                    <span>Budget Fit: {rec.budgetFitScore}%</span>
-                  </div>
-                  <Link href={`/properties/${rec.property.property.id}`}>
-                    <Button size="sm" variant="outline">
-                      Inspect Property
-                    </Button>
-                  </Link>
-                </div>
-              </Card>
-            ))}
+        {/* Right Stacked Bento Cards */}
+        <div className="lg:col-span-5 grid gap-5">
+          {/* Coral Accent Card: AI Assistant */}
+          <div className="rounded-2xl bg-[#ef8557] p-5 text-[#16222f] shadow-sm flex flex-col justify-between space-y-3">
+            <div className="flex items-center justify-between">
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide">
+                <Bot className="h-4 w-4" aria-hidden="true" />
+                NestCircle AI
+              </span>
+              <span className="rounded-md bg-[#16222f] px-2 py-0.5 text-[11px] font-medium text-white">
+                English / Hindi / Hinglish
+              </span>
+            </div>
+            <p className="text-sm font-medium leading-snug">
+              Update your budget, locality, and lifestyle constraints in one natural
+              sentence.
+            </p>
+            <div>
+              <Link href="/ai-assistant">
+                <Button size="sm" variant="primary">
+                  Open AI Assistant
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Button>
+              </Link>
+            </div>
           </div>
-        )}
-      </section>
 
-      {/* Two-Column Summary: Flatmates & Properties */}
+          {/* Warm Card: Clash Report & Trust */}
+          <Card className="p-5 grid grid-cols-2 gap-3">
+            <Link
+              href="/clash-report"
+              className="rounded-xl border border-[#dcd6ca] bg-[#f4f1ea] p-3.5 hover:bg-[#eae6de] transition-colors space-y-1.5"
+            >
+              <FileWarning className="h-5 w-5 text-[#cb0e31]" aria-hidden="true" />
+              <p className="text-sm font-semibold">Clash Report</p>
+              <p className="text-[11px] text-[#4e5a66]">
+                Spot conflicts &amp; house rules
+              </p>
+            </Link>
+            <Link
+              href="/trust"
+              className="rounded-xl border border-[#dcd6ca] bg-[#f4f1ea] p-3.5 hover:bg-[#eae6de] transition-colors space-y-1.5"
+            >
+              <ShieldCheck className="h-5 w-5 text-[#226192]" aria-hidden="true" />
+              <p className="text-sm font-semibold">Trust Center</p>
+              <p className="text-[11px] text-[#4e5a66]">
+                Badges &amp; harmony check-ins
+              </p>
+            </Link>
+          </Card>
+        </div>
+      </div>
+
+      {/* Bottom Two-Column Summary: Flatmates & Properties */}
       <div className="grid gap-6 lg:grid-cols-2">
-        {/* Flatmates */}
         <Card className="p-5 space-y-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <Users className="h-4 w-4 text-[#245c4b]" />
+              <Users className="h-4 w-4 text-[#226192]" aria-hidden="true" />
               <h2 className="text-base font-semibold">Compatible Flatmates</h2>
             </div>
             <Link
               href="/flatmates"
-              className="text-xs font-medium text-[#245c4b] hover:underline"
+              className="text-xs font-medium text-[#226192] hover:underline"
             >
               Browse all
             </Link>
@@ -195,20 +238,22 @@ export default async function DashboardPage() {
             {flatmateMatches.map((m) => (
               <div
                 key={m.candidate.profile.id}
-                className="flex items-center justify-between gap-3 rounded-lg border border-[#e3ddd1] bg-[#faf8f4] p-3"
+                className="flex items-center justify-between gap-3 rounded-xl border border-[#dcd6ca] bg-[#f4f1ea]/70 p-3"
               >
                 <div className="min-w-0">
-                  <p className="text-sm font-medium truncate">
+                  <p className="text-sm font-semibold truncate">
                     {m.candidate.profile.full_name}
                   </p>
-                  <p className="text-xs text-[#5a6672] truncate">
-                    {m.candidate.profile.occupation} •{" "}
-                    {formatINR(m.candidate.profile.budget_min)}–
+                  <p className="text-xs text-[#4e5a66] truncate">
+                    {m.candidate.profile.occupation} |{" "}
+                    {formatINR(m.candidate.profile.budget_min)} to{" "}
                     {formatINR(m.candidate.profile.budget_max)}
                   </p>
                 </div>
                 <div className="flex items-center gap-2 shrink-0">
-                  <Badge variant="success">{m.score}%</Badge>
+                  <Badge variant="success" className="font-mono">
+                    {m.score}%
+                  </Badge>
                   <Link href={`/flatmates/${m.candidate.profile.id}`}>
                     <Button size="sm" variant="outline">
                       View
@@ -220,16 +265,15 @@ export default async function DashboardPage() {
           </div>
         </Card>
 
-        {/* Properties */}
         <Card className="p-5 space-y-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <Building2 className="h-4 w-4 text-[#245c4b]" />
+              <Building2 className="h-4 w-4 text-[#226192]" aria-hidden="true" />
               <h2 className="text-base font-semibold">Recommended Rentals</h2>
             </div>
             <Link
               href="/properties"
-              className="text-xs font-medium text-[#245c4b] hover:underline"
+              className="text-xs font-medium text-[#226192] hover:underline"
             >
               Marketplace
             </Link>
@@ -238,17 +282,19 @@ export default async function DashboardPage() {
             {propertyMatches.map((pm) => (
               <div
                 key={pm.property.id}
-                className="flex items-center justify-between gap-3 rounded-lg border border-[#e3ddd1] bg-[#faf8f4] p-3"
+                className="flex items-center justify-between gap-3 rounded-xl border border-[#dcd6ca] bg-[#f4f1ea]/70 p-3"
               >
                 <div className="min-w-0">
-                  <p className="text-sm font-medium truncate">{pm.property.title}</p>
-                  <p className="text-xs text-[#5a6672] truncate">
-                    {pm.property.locality}, {pm.property.city} •{" "}
+                  <p className="text-sm font-semibold truncate">{pm.property.title}</p>
+                  <p className="text-xs text-[#4e5a66] truncate">
+                    {pm.property.locality}, {pm.property.city} |{" "}
                     {formatINR(pm.property.price)}/mo
                   </p>
                 </div>
                 <div className="flex items-center gap-2 shrink-0">
-                  <Badge variant="primary">{pm.score}% Fit</Badge>
+                  <Badge variant="primary" className="font-mono">
+                    {pm.score}% Fit
+                  </Badge>
                   <Link href={`/properties/${pm.property.id}`}>
                     <Button size="sm" variant="outline">
                       Open
@@ -258,47 +304,6 @@ export default async function DashboardPage() {
               </div>
             ))}
           </div>
-        </Card>
-      </div>
-
-      {/* Trust & Clash Report Quick Links */}
-      <div className="grid gap-4 sm:grid-cols-2">
-        <Card className="p-4 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#e6f0ec] text-[#245c4b]">
-              <FileWarning className="h-5 w-5" />
-            </div>
-            <div>
-              <p className="text-sm font-semibold">AI Clash Report</p>
-              <p className="text-xs text-[#5a6672]">
-                Spot lifestyle differences &amp; generate house rules
-              </p>
-            </div>
-          </div>
-          <Link href="/clash-report">
-            <Button size="sm" variant="outline">
-              Open
-            </Button>
-          </Link>
-        </Card>
-
-        <Card className="p-4 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#e6f0ec] text-[#245c4b]">
-              <ShieldCheck className="h-5 w-5" />
-            </div>
-            <div>
-              <p className="text-sm font-semibold">Trust &amp; Verification</p>
-              <p className="text-xs text-[#5a6672]">
-                Simulated verification badges, check-ins &amp; safety
-              </p>
-            </div>
-          </div>
-          <Link href="/trust">
-            <Button size="sm" variant="outline">
-              Open
-            </Button>
-          </Link>
         </Card>
       </div>
     </div>

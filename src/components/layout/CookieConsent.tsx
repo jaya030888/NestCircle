@@ -41,7 +41,7 @@ export function CookieConsent() {
       <p className="text-xs text-[#3f4b57] leading-relaxed">
         NestCircle uses essential cookies to keep your session signed in. Optional
         preferences are only stored with your consent. Read our{" "}
-        <Link href="/privacy" className="font-medium text-[#245c4b] underline">
+        <Link href="/privacy" className="font-medium text-[#226192] underline">
           Privacy Policy
         </Link>
         .

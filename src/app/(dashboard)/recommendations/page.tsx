@@ -41,7 +41,7 @@ export default async function CombinedRecommendationsPage() {
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <div className="flex items-center gap-2">
-            <Sparkles className="h-5 w-5 text-[#245c4b]" />
+            <Sparkles className="h-5 w-5 text-[#226192]" />
             <h1 className="text-2xl font-semibold tracking-tight">
               Combined Recommendations
             </h1>
@@ -97,9 +97,9 @@ export default async function CombinedRecommendationsPage() {
                     </p>
                   </div>
 
-                  <div className="rounded-xl bg-[#e6f0ec] px-4 py-3 text-right shrink-0">
-                    <p className="text-xs text-[#1b473a] font-medium">Your Est. Share</p>
-                    <p className="text-xl font-bold text-[#245c4b]">
+                  <div className="rounded-xl bg-[#e6eff7] px-4 py-3 text-right shrink-0">
+                    <p className="text-xs text-[#1a4b73] font-medium">Your Est. Share</p>
+                    <p className="text-xl font-bold text-[#226192]">
                       {formatINR(rec.userShare)}/mo
                     </p>
                     <p className="text-[11px] text-[#3f4b57]">
@@ -109,17 +109,17 @@ export default async function CombinedRecommendationsPage() {
                 </div>
 
                 <div className="grid gap-3 md:grid-cols-2">
-                  <div className="rounded-lg border border-[#e3ddd1] bg-[#faf8f4] p-3.5 space-y-1.5">
+                  <div className="rounded-lg border border-[#dcd6ca] bg-[#faf8f4] p-3.5 space-y-1.5">
                     <div className="flex items-center gap-1.5 text-xs font-semibold text-[#16222f]">
-                      <Users className="h-3.5 w-3.5 text-[#245c4b]" />
+                      <Users className="h-3.5 w-3.5 text-[#226192]" />
                       Flatmate Compatibility ({rec.flatmateScore}%)
                     </div>
                     <p className="text-xs text-[#4c5864]">{rec.compatibilityExplanation}</p>
                   </div>
 
-                  <div className="rounded-lg border border-[#e3ddd1] bg-[#faf8f4] p-3.5 space-y-1.5">
+                  <div className="rounded-lg border border-[#dcd6ca] bg-[#faf8f4] p-3.5 space-y-1.5">
                     <div className="flex items-center gap-1.5 text-xs font-semibold text-[#16222f]">
-                      <Building2 className="h-3.5 w-3.5 text-[#245c4b]" />
+                      <Building2 className="h-3.5 w-3.5 text-[#226192]" />
                       Property &amp; Affordability ({rec.propertyScore}%)
                     </div>
                     <p className="text-xs text-[#4c5864]">{rec.propertyExplanation}</p>

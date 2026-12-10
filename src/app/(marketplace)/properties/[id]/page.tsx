@@ -55,7 +55,7 @@ export default async function PropertyDetailsPage({
       </Link>
 
       {prop.verification_status === "flagged" && (
-        <div className="flex items-start gap-3 rounded-xl border border-[#fecdca] bg-[#fef3f2] p-4 text-xs text-[#b42318]">
+        <div className="flex items-start gap-3 rounded-xl border border-[#fecdca] bg-[#fef3f2] p-4 text-xs text-[#cb0e31]">
           <AlertTriangle className="h-5 w-5 shrink-0" />
           <div>
             <p className="font-semibold">
@@ -118,21 +118,21 @@ export default async function PropertyDetailsPage({
             <p className="text-sm text-[#3f4b57] leading-relaxed">{prop.description}</p>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 text-xs">
-              <div className="rounded-lg border border-[#e3ddd1] bg-[#faf8f4] p-3">
+              <div className="rounded-lg border border-[#dcd6ca] bg-[#faf8f4] p-3">
                 <p className="text-[#5a6672]">Bedrooms</p>
                 <p className="font-semibold text-sm mt-0.5">{prop.bedrooms} BHK</p>
               </div>
-              <div className="rounded-lg border border-[#e3ddd1] bg-[#faf8f4] p-3">
+              <div className="rounded-lg border border-[#dcd6ca] bg-[#faf8f4] p-3">
                 <p className="text-[#5a6672]">Bathrooms</p>
                 <p className="font-semibold text-sm mt-0.5">{prop.bathrooms}</p>
               </div>
-              <div className="rounded-lg border border-[#e3ddd1] bg-[#faf8f4] p-3">
+              <div className="rounded-lg border border-[#dcd6ca] bg-[#faf8f4] p-3">
                 <p className="text-[#5a6672]">Available Rooms</p>
                 <p className="font-semibold text-sm mt-0.5">
                   {prop.available_rooms} of {prop.total_occupancy}
                 </p>
               </div>
-              <div className="rounded-lg border border-[#e3ddd1] bg-[#faf8f4] p-3">
+              <div className="rounded-lg border border-[#dcd6ca] bg-[#faf8f4] p-3">
                 <p className="text-[#5a6672]">Available From</p>
                 <p className="font-semibold text-sm mt-0.5 flex items-center gap-1">
                   <Calendar className="h-3.5 w-3.5" />
@@ -161,7 +161,7 @@ export default async function PropertyDetailsPage({
               <p className="text-xs text-[#5a6672]">
                 {prop.listing_type === "rent" ? "Monthly Rent" : "Sale Price"}
               </p>
-              <p className="text-2xl font-bold text-[#245c4b]">
+              <p className="text-2xl font-bold text-[#226192]">
                 {formatINR(prop.price)}
                 {prop.listing_type === "rent" ? "/mo" : ""}
               </p>
@@ -174,9 +174,9 @@ export default async function PropertyDetailsPage({
               )}
             </div>
 
-            <div className="border-t border-[#e3ddd1] pt-3 space-y-1.5 text-xs">
+            <div className="border-t border-[#dcd6ca] pt-3 space-y-1.5 text-xs">
               <div className="flex items-center gap-1.5 font-semibold">
-                <ShieldCheck className="h-4 w-4 text-[#245c4b]" />
+                <ShieldCheck className="h-4 w-4 text-[#226192]" />
                 {prop.owner_name ?? "Verified Owner"}
               </div>
               <p className="text-[#5a6672]">

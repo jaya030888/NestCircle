@@ -38,7 +38,7 @@ export default function OwnerDashboardPage() {
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <div className="flex items-center gap-2">
-            <Home className="h-5 w-5 text-[#245c4b]" />
+            <Home className="h-5 w-5 text-[#226192]" />
             <h1 className="text-2xl font-semibold tracking-tight">
               Owner &amp; Broker Portal
             </h1>

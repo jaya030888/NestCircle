@@ -286,7 +286,7 @@ export default function AddPropertyPage() {
           </div>
 
           {error && (
-            <div className="flex items-start gap-2 rounded-lg border border-[#fecdca] bg-[#fef3f2] p-3 text-xs text-[#b42318]">
+            <div className="flex items-start gap-2 rounded-lg border border-[#fecdca] bg-[#fef3f2] p-3 text-xs text-[#cb0e31]">
               <ShieldAlert className="h-4 w-4 shrink-0 mt-0.5" />
               <span>{error}</span>
             </div>

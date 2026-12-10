@@ -335,7 +335,7 @@ export default function OnboardingPage() {
 
         <div className="flex items-center justify-between">
           {saved ? (
-            <span className="flex items-center gap-1.5 text-xs text-[#067647]">
+            <span className="flex items-center gap-1.5 text-xs text-[#2c3b00]">
               <CheckCircle2 className="h-4 w-4" />
               Profile &amp; preferences saved!
             </span>

@@ -13,10 +13,10 @@ export const metadata: Metadata = {
 export default function TermsPage() {
   return (
     <div className="min-h-screen bg-[#faf8f4] text-[#16222f]">
-      <header className="border-b border-[#e3ddd1] bg-white">
+      <header className="border-b border-[#dcd6ca] bg-white">
         <div className="mx-auto flex h-16 max-w-4xl items-center justify-between px-4 sm:px-6">
           <Link href="/" className="flex items-center gap-2">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#245c4b] text-white">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#226192] text-white">
               <Compass className="h-4 w-4" />
             </div>
             <span className="font-semibold">NestCircle</span>

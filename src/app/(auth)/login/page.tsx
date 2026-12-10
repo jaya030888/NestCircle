@@ -87,7 +87,7 @@ export default function LoginPage() {
       <div className="w-full max-w-md space-y-6">
         <div className="text-center space-y-2">
           <Link href="/" className="inline-flex items-center gap-2">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#245c4b] text-white">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#226192] text-white">
               <Compass className="h-5 w-5" />
             </div>
             <span className="text-xl font-semibold">NestCircle</span>
@@ -121,7 +121,7 @@ export default function LoginPage() {
             </div>
 
             {error && (
-              <div className="flex items-start gap-2 rounded-lg border border-[#fecdca] bg-[#fef3f2] p-3 text-xs text-[#b42318]">
+              <div className="flex items-start gap-2 rounded-lg border border-[#fecdca] bg-[#fef3f2] p-3 text-xs text-[#cb0e31]">
                 <ShieldAlert className="h-4 w-4 shrink-0 mt-0.5" />
                 <span>{error}</span>
               </div>
@@ -132,7 +132,7 @@ export default function LoginPage() {
             </Button>
           </form>
 
-          <div className="border-t border-[#e3ddd1] pt-4 space-y-3">
+          <div className="border-t border-[#dcd6ca] pt-4 space-y-3">
             <div className="flex items-center justify-between">
               <span className="text-xs font-medium text-[#3f4b57]">
                 Quick Demo Accounts
@@ -146,7 +146,7 @@ export default function LoginPage() {
                   type="button"
                   disabled={loading}
                   onClick={() => handleDemoSwitch(acc.id)}
-                  className="flex flex-col items-start rounded-lg border border-[#e3ddd1] bg-[#faf8f4] px-3 py-2 text-left hover:bg-[#efe9dc] transition-colors cursor-pointer"
+                  className="flex flex-col items-start rounded-lg border border-[#dcd6ca] bg-[#faf8f4] px-3 py-2 text-left hover:bg-[#efe9dc] transition-colors cursor-pointer"
                 >
                   <span className="text-xs font-semibold text-[#16222f]">
                     {acc.name}
@@ -159,7 +159,7 @@ export default function LoginPage() {
 
           <p className="text-center text-xs text-[#5a6672]">
             New to NestCircle?{" "}
-            <Link href="/register" className="font-medium text-[#245c4b] hover:underline">
+            <Link href="/register" className="font-medium text-[#226192] hover:underline">
               Create an account
             </Link>
           </p>

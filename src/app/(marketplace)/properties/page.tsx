@@ -68,7 +68,7 @@ export default function PropertyMarketplacePage() {
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <div className="flex items-center gap-2">
-            <Building2 className="h-5 w-5 text-[#245c4b]" />
+            <Building2 className="h-5 w-5 text-[#226192]" />
             <h1 className="text-2xl font-semibold tracking-tight">
               Property Marketplace
             </h1>
@@ -78,7 +78,7 @@ export default function PropertyMarketplacePage() {
           </p>
         </div>
 
-        <div className="flex rounded-xl border border-[#e3ddd1] bg-white p-1">
+        <div className="flex rounded-xl border border-[#dcd6ca] bg-white p-1">
           {(["all", "rent", "sale"] as const).map((t) => (
             <button
               key={t}
@@ -89,7 +89,7 @@ export default function PropertyMarketplacePage() {
               }}
               className={`rounded-lg px-3 py-1.5 text-xs font-medium capitalize cursor-pointer transition-colors ${
                 listingType === t
-                  ? "bg-[#245c4b] text-white"
+                  ? "bg-[#226192] text-white"
                   : "text-[#3f4b57] hover:bg-[#f2ede3]"
               }`}
             >
@@ -205,11 +205,11 @@ export default function PropertyMarketplacePage() {
                     type="button"
                     onClick={() => toggleFavourite(prop.id)}
                     aria-label="Toggle favourite"
-                    className="absolute top-3 right-3 flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-[#3f4b57] hover:text-[#b42318] cursor-pointer"
+                    className="absolute top-3 right-3 flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-[#3f4b57] hover:text-[#cb0e31] cursor-pointer"
                   >
                     <Heart
                       className={`h-4 w-4 ${
-                        favs[prop.id] ? "fill-[#b42318] text-[#b42318]" : ""
+                        favs[prop.id] ? "fill-[#cb0e31] text-[#cb0e31]" : ""
                       }`}
                     />
                   </button>
@@ -218,7 +218,7 @@ export default function PropertyMarketplacePage() {
                 <div className="p-4 flex-1 flex flex-col justify-between space-y-3">
                   <div className="space-y-1.5">
                     <div className="flex items-baseline justify-between gap-2">
-                      <span className="text-lg font-bold text-[#245c4b]">
+                      <span className="text-lg font-bold text-[#226192]">
                         {formatINR(prop.price)}
                         {prop.listing_type === "rent" ? "/mo" : ""}
                       </span>
@@ -233,7 +233,7 @@ export default function PropertyMarketplacePage() {
                     </p>
                   </div>
 
-                  <div className="flex items-center justify-between border-t border-[#e3ddd1] pt-3">
+                  <div className="flex items-center justify-between border-t border-[#dcd6ca] pt-3">
                     <span className="text-[11px] text-[#5a6672]">
                       {prop.available_rooms} room(s) available
                     </span>

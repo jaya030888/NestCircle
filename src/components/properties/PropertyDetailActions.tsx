@@ -70,7 +70,7 @@ export function PropertyDetailActions({
       </Button>
       <div className="grid grid-cols-2 gap-2">
         <Button variant="outline" size="sm" onClick={handleToggleFav}>
-          <Heart className={`h-4 w-4 ${fav ? "fill-[#b42318] text-[#b42318]" : ""}`} />
+          <Heart className={`h-4 w-4 ${fav ? "fill-[#cb0e31] text-[#cb0e31]" : ""}`} />
           {fav ? "Saved" : "Save"}
         </Button>
         <Button variant="outline" size="sm" onClick={handleReport}>
@@ -78,7 +78,7 @@ export function PropertyDetailActions({
           Report
         </Button>
       </div>
-      {msg && <p className="text-xs text-[#067647]">{msg}</p>}
+      {msg && <p className="text-xs text-[#2c3b00]">{msg}</p>}
     </div>
   );
 }

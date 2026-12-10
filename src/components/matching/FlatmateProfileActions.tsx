@@ -69,7 +69,7 @@ export function FlatmateProfileActions({ targetUserId }: { targetUserId: string 
           Block
         </Button>
       </div>
-      {statusMsg && <p className="text-xs text-[#067647]">{statusMsg}</p>}
+      {statusMsg && <p className="text-xs text-[#2c3b00]">{statusMsg}</p>}
     </div>
   );
 }

@@ -78,7 +78,7 @@ export default function ClashReportPage() {
     <div className="max-w-4xl space-y-6">
       <div>
         <div className="flex items-center gap-2">
-          <FileWarning className="h-5 w-5 text-[#245c4b]" />
+          <FileWarning className="h-5 w-5 text-[#226192]" />
           <h1 className="text-2xl font-semibold tracking-tight">AI Clash Report</h1>
         </div>
         <p className="text-sm text-[#5a6672] mt-1">
@@ -135,8 +135,8 @@ export default function ClashReportPage() {
             </div>
 
             {activeReport.shared_preferences.length > 0 && (
-              <div className="rounded-lg bg-[#e6f0ec] border border-[#c4dcd2] p-3.5 space-y-1.5">
-                <p className="text-xs font-semibold text-[#1b473a] flex items-center gap-1.5">
+              <div className="rounded-lg bg-[#e6eff7] border border-[#c4dcd2] p-3.5 space-y-1.5">
+                <p className="text-xs font-semibold text-[#1a4b73] flex items-center gap-1.5">
                   <CheckCircle2 className="h-4 w-4" />
                   Shared Preferences
                 </p>
@@ -153,14 +153,14 @@ export default function ClashReportPage() {
             <div className="space-y-3">
               <h3 className="text-sm font-semibold">Potential Conflicts</h3>
               {activeReport.conflicts.length === 0 ? (
-                <p className="text-xs text-[#067647]">
+                <p className="text-xs text-[#2c3b00]">
                   No major lifestyle conflicts detected!
                 </p>
               ) : (
                 activeReport.conflicts.map((c, idx) => (
                   <div
                     key={idx}
-                    className="rounded-lg border border-[#e3ddd1] bg-[#faf8f4] p-4 space-y-2"
+                    className="rounded-lg border border-[#dcd6ca] bg-[#faf8f4] p-4 space-y-2"
                   >
                     <div className="flex items-center justify-between">
                       <span className="text-sm font-semibold flex items-center gap-1.5">
@@ -180,7 +180,7 @@ export default function ClashReportPage() {
                       </Badge>
                     </div>
                     <p className="text-xs text-[#3f4b57]">{c.explanation}</p>
-                    <p className="text-xs text-[#1b473a] bg-[#e6f0ec]/70 rounded-md p-2">
+                    <p className="text-xs text-[#1a4b73] bg-[#e6eff7]/70 rounded-md p-2">
                       <span className="font-semibold">Suggested Solution: </span>
                       {c.suggestedResolution}
                     </p>
@@ -202,7 +202,7 @@ export default function ClashReportPage() {
               {activeReport.rules.map((rule) => (
                 <div
                   key={rule.id}
-                  className="rounded-lg border border-[#e3ddd1] bg-white p-4 space-y-2"
+                  className="rounded-lg border border-[#dcd6ca] bg-white p-4 space-y-2"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2">

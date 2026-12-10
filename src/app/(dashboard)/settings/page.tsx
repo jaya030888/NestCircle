@@ -125,7 +125,7 @@ export default function SettingsPage() {
 
         <Card className="p-5 space-y-3">
           <div className="flex items-center gap-2">
-            <Lock className="h-4 w-4 text-[#245c4b]" />
+            <Lock className="h-4 w-4 text-[#226192]" />
             <h2 className="text-base font-semibold">Privacy Controls</h2>
           </div>
           <p className="text-xs text-[#5a6672]">
@@ -164,7 +164,7 @@ export default function SettingsPage() {
 
         <div className="flex items-center justify-between">
           {saved ? (
-            <span className="flex items-center gap-1.5 text-xs text-[#067647]">
+            <span className="flex items-center gap-1.5 text-xs text-[#2c3b00]">
               <CheckCircle2 className="h-4 w-4" />
               Settings updated!
             </span>

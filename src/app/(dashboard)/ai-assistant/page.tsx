@@ -143,7 +143,7 @@ export default function AIAssistantPage() {
     <div className="space-y-6 max-w-4xl">
       <div>
         <div className="flex items-center gap-2">
-          <Bot className="h-6 w-6 text-[#245c4b]" />
+          <Bot className="h-6 w-6 text-[#226192]" />
           <h1 className="text-2xl font-semibold tracking-tight">
             NestCircle AI Assistant
           </h1>
@@ -162,7 +162,7 @@ export default function AIAssistantPage() {
               key={idx}
               type="button"
               onClick={() => setInput(sample)}
-              className="rounded-full border border-[#e3ddd1] bg-[#faf8f4] px-3 py-1 text-xs text-[#3f4b57] hover:bg-[#efe9dc] cursor-pointer text-left"
+              className="rounded-full border border-[#dcd6ca] bg-[#faf8f4] px-3 py-1 text-xs text-[#3f4b57] hover:bg-[#efe9dc] cursor-pointer text-left"
             >
               Sample {idx + 1}
             </button>
@@ -185,7 +185,7 @@ export default function AIAssistantPage() {
             >
               {listening ? (
                 <>
-                  <MicOff className="h-4 w-4 text-[#b42318]" />
+                  <MicOff className="h-4 w-4 text-[#cb0e31]" />
                   Listening...
                 </>
               ) : (
@@ -204,7 +204,7 @@ export default function AIAssistantPage() {
         </form>
 
         {error && (
-          <p className="text-xs text-[#b42318] bg-[#fef3f2] border border-[#fecdca] rounded-lg p-3">
+          <p className="text-xs text-[#cb0e31] bg-[#fef3f2] border border-[#fecdca] rounded-lg p-3">
             {error}
           </p>
         )}
@@ -215,7 +215,7 @@ export default function AIAssistantPage() {
         <Card className="p-5 space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <Sparkles className="h-4 w-4 text-[#245c4b]" />
+              <Sparkles className="h-4 w-4 text-[#226192]" />
               <h2 className="text-base font-semibold">Extracted Preferences</h2>
             </div>
             <Badge variant={source === "gemini" ? "success" : "warning"}>
@@ -226,7 +226,7 @@ export default function AIAssistantPage() {
           </div>
 
           {reply && (
-            <div className="rounded-lg bg-[#e6f0ec] border border-[#c4dcd2] p-3 text-sm text-[#1b473a]">
+            <div className="rounded-lg bg-[#e6eff7] border border-[#c4dcd2] p-3 text-sm text-[#1a4b73]">
               {reply}
             </div>
           )}
@@ -377,7 +377,7 @@ export default function AIAssistantPage() {
           </div>
 
           {savedMsg && (
-            <div className="flex items-center justify-between gap-2 rounded-lg border border-[#abefc6] bg-[#ecfdf3] p-3 text-xs text-[#067647]">
+            <div className="flex items-center justify-between gap-2 rounded-lg border border-[#abefc6] bg-[#ecfdf3] p-3 text-xs text-[#2c3b00]">
               <span className="flex items-center gap-1.5">
                 <CheckCircle2 className="h-4 w-4" />
                 {savedMsg}

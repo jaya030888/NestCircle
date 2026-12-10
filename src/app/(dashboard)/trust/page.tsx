@@ -59,7 +59,7 @@ export default function TrustAndVerificationPage() {
     <div className="max-w-4xl space-y-6">
       <div>
         <div className="flex items-center gap-2">
-          <ShieldCheck className="h-5 w-5 text-[#245c4b]" />
+          <ShieldCheck className="h-5 w-5 text-[#226192]" />
           <h1 className="text-2xl font-semibold tracking-tight">
             Trust &amp; Verification Center
           </h1>
@@ -86,7 +86,7 @@ export default function TrustAndVerificationPage() {
               return (
                 <div
                   key={item.key}
-                  className="flex items-center justify-between rounded-lg border border-[#e3ddd1] bg-[#faf8f4] p-3.5"
+                  className="flex items-center justify-between rounded-lg border border-[#dcd6ca] bg-[#faf8f4] p-3.5"
                 >
                   <div>
                     <p className="text-sm font-medium">{item.label}</p>
@@ -128,7 +128,7 @@ export default function TrustAndVerificationPage() {
       <div className="grid gap-4 md:grid-cols-2">
         <Card className="p-5 space-y-2.5">
           <h2 className="text-sm font-semibold flex items-center gap-1.5">
-            <ShieldCheck className="h-4 w-4 text-[#245c4b]" />
+            <ShieldCheck className="h-4 w-4 text-[#226192]" />
             Shared-Living Safety Tips
           </h2>
           <ul className="list-disc pl-4 space-y-1.5 text-xs text-[#4c5864]">
@@ -183,7 +183,7 @@ export default function TrustAndVerificationPage() {
           {checkIns.map((c) => (
             <div
               key={c.id}
-              className="rounded-lg border border-[#e3ddd1] bg-[#faf8f4] p-3 text-xs flex items-center justify-between"
+              className="rounded-lg border border-[#dcd6ca] bg-[#faf8f4] p-3 text-xs flex items-center justify-between"
             >
               <div>
                 <span className="font-semibold">{c.month_label}</span>

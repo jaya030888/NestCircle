@@ -100,7 +100,7 @@ export default function MessagesPage() {
     <div className="space-y-6">
       <div>
         <div className="flex items-center gap-2">
-          <MessageSquare className="h-5 w-5 text-[#245c4b]" />
+          <MessageSquare className="h-5 w-5 text-[#226192]" />
           <h1 className="text-2xl font-semibold tracking-tight">
             Connections &amp; Messages
           </h1>
@@ -120,7 +120,7 @@ export default function MessagesPage() {
               return (
                 <div
                   key={req.id}
-                  className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between rounded-lg border border-[#e3ddd1] bg-[#faf8f4] p-3 text-xs"
+                  className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between rounded-lg border border-[#dcd6ca] bg-[#faf8f4] p-3 text-xs"
                 >
                   <div>
                     <p className="font-semibold text-sm">
@@ -172,7 +172,7 @@ export default function MessagesPage() {
                   onClick={() => setActiveConvId(conv.id)}
                   className={`w-full rounded-lg p-3 text-left text-xs transition-colors cursor-pointer ${
                     activeConvId === conv.id
-                      ? "bg-[#245c4b] text-white"
+                      ? "bg-[#226192] text-white"
                       : "bg-[#faf8f4] hover:bg-[#efe9dc] text-[#16222f]"
                   }`}
                 >
@@ -204,7 +204,7 @@ export default function MessagesPage() {
                       <div
                         className={`max-w-[78%] rounded-xl px-3.5 py-2 text-xs ${
                           isMine
-                            ? "bg-[#245c4b] text-white"
+                            ? "bg-[#226192] text-white"
                             : "bg-[#f2ede3] text-[#16222f]"
                         }`}
                       >
@@ -224,7 +224,7 @@ export default function MessagesPage() {
                 })}
               </div>
 
-              <form onSubmit={handleSend} className="flex gap-2 border-t border-[#e3ddd1] pt-3 mt-4">
+              <form onSubmit={handleSend} className="flex gap-2 border-t border-[#dcd6ca] pt-3 mt-4">
                 <Input
                   value={draft}
                   onChange={(e) => setDraft(e.target.value)}

@@ -44,7 +44,7 @@ export default function FlatmatesDiscoveryPage() {
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <div className="flex items-center gap-2">
-            <Users className="h-5 w-5 text-[#245c4b]" />
+            <Users className="h-5 w-5 text-[#226192]" />
             <h1 className="text-2xl font-semibold tracking-tight">
               Flatmate Discovery
             </h1>
@@ -82,7 +82,7 @@ export default function FlatmatesDiscoveryPage() {
                 <div className="space-y-3">
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-3">
-                      <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#e6f0ec] text-sm font-semibold text-[#245c4b]">
+                      <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#e6eff7] text-sm font-semibold text-[#226192]">
                         {p.full_name
                           .split(" ")
                           .slice(0, 2)
@@ -119,14 +119,14 @@ export default function FlatmatesDiscoveryPage() {
                   </div>
 
                   {!m.hardFilterPassed && m.rejectionReasons.length > 0 && (
-                    <div className="flex items-start gap-2 rounded-lg border border-[#fecdca] bg-[#fef3f2] p-2.5 text-xs text-[#b42318]">
+                    <div className="flex items-start gap-2 rounded-lg border border-[#fecdca] bg-[#fef3f2] p-2.5 text-xs text-[#cb0e31]">
                       <ShieldAlert className="h-4 w-4 shrink-0 mt-0.5" />
                       <span>{m.rejectionReasons.join(" • ")}</span>
                     </div>
                   )}
 
                   {m.sharedPreferences.length > 0 && (
-                    <div className="text-xs text-[#1b473a] bg-[#e6f0ec]/70 rounded-lg p-2.5">
+                    <div className="text-xs text-[#1a4b73] bg-[#e6eff7]/70 rounded-lg p-2.5">
                       <span className="font-semibold">Shared: </span>
                       {m.sharedPreferences.slice(0, 3).join(" • ")}
                     </div>
@@ -140,7 +140,7 @@ export default function FlatmatesDiscoveryPage() {
                   )}
                 </div>
 
-                <div className="flex flex-wrap items-center gap-2 border-t border-[#e3ddd1] pt-3">
+                <div className="flex flex-wrap items-center gap-2 border-t border-[#dcd6ca] pt-3">
                   <Link href={`/flatmates/${p.id}`}>
                     <Button size="sm" variant="outline">
                       View Profile

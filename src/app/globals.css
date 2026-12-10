@@ -1,28 +1,32 @@
 @import "tailwindcss";
 
 :root {
-  --background: #faf8f4;
+  --background: #eae6de;
   --foreground: #16222f;
   --surface: #ffffff;
-  --surface-muted: #f2ede3;
-  --border: #e3ddd1;
-  --primary: #245c4b;
-  --primary-hover: #1b473a;
-  --primary-soft: #e6f0ec;
-  --muted-foreground: #5a6672;
+  --surface-muted: #f4f1ea;
+  --border: #dcd6ca;
+  --primary: #226192;
+  --primary-hover: #1a4b73;
+  --primary-soft: #e6eff7;
+  --accent-coral: #ef8557;
+  --accent-pink: #fda2ac;
+  --accent-crimson: #cb0e31;
+  --accent-lime: #bad62c;
+  --muted-foreground: #4e5a66;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-plus-jakarta);
   --font-mono: var(--font-geist-mono);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  font-family: var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
 }
 
 a:focus-visible,
@@ -30,7 +34,7 @@ button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 2px solid #245c4b;
+  outline: 2px solid #226192;
   outline-offset: 2px;
 }
 
