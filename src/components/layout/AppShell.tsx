@@ -4,19 +4,19 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
-  Bot,
   Building2,
   Compass,
   FileWarning,
   Home,
+  Layers,
   LayoutDashboard,
   LogOut,
   Menu,
   MessageSquare,
+  MessageSquareText,
   PlusCircle,
   Settings,
   ShieldCheck,
-  Sparkles,
   Users,
   X,
 } from "lucide-react";
@@ -32,10 +32,10 @@ interface AppShellProps {
 
 const NAV_ITEMS = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
-  { href: "/recommendations", label: "Combined Picks", icon: Sparkles },
+  { href: "/recommendations", label: "Combined Picks", icon: Layers },
   { href: "/flatmates", label: "Flatmates", icon: Users },
   { href: "/properties", label: "Properties", icon: Building2 },
-  { href: "/ai-assistant", label: "NestCircle AI", icon: Bot },
+  { href: "/ai-assistant", label: "NestCircle AI", icon: MessageSquareText },
   { href: "/clash-report", label: "Clash Report", icon: FileWarning },
   { href: "/trust", label: "Trust & Safety", icon: ShieldCheck },
   { href: "/messages", label: "Messages", icon: MessageSquare },

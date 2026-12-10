@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Bot, CheckCircle2, Mic, MicOff, Send, Sparkles } from "lucide-react";
+import { CheckCircle2, Mic, MicOff, Send } from "lucide-react";
 import { Badge, Button, Card, Input, Select, Textarea } from "@/components/ui/primitives";
 import type { ExtractedPreferences } from "@/modules/ai/schemas";
 
@@ -142,12 +142,9 @@ export default function AIAssistantPage() {
   return (
     <div className="space-y-6 max-w-4xl">
       <div>
-        <div className="flex items-center gap-2">
-          <Bot className="h-6 w-6 text-[#226192]" />
-          <h1 className="text-2xl font-semibold tracking-tight">
-            NestCircle AI Assistant
-          </h1>
-        </div>
+        <h1 className="text-2xl font-semibold tracking-tight">
+          NestCircle AI Assistant
+        </h1>
         <p className="text-sm text-[#5a6672] mt-1">
           Describe your ideal flat &amp; flatmate in English, Hindi, or Hinglish. Review
           and edit the structured preferences before saving.
@@ -214,8 +211,7 @@ export default function AIAssistantPage() {
       {extracted && (
         <Card className="p-5 space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
-              <Sparkles className="h-4 w-4 text-[#226192]" />
+            <div>
               <h2 className="text-base font-semibold">Extracted Preferences</h2>
             </div>
             <Badge variant={source === "gemini" ? "success" : "warning"}>

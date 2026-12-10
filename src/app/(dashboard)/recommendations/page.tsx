@@ -7,7 +7,7 @@ export const metadata: Metadata = {
     "Explore combined People and Place recommendations with individual rent shares and compatibility breakdowns.",
   robots: { index: false, follow: false },
 };
-import { Sparkles, Users, Building2, AlertTriangle } from "lucide-react";
+import { AlertTriangle } from "lucide-react";
 import { requireSession } from "@/lib/auth/session";
 import { ProfileRepository } from "@/modules/profiles/repository";
 import { PropertyRepository } from "@/modules/properties/repository";
@@ -40,8 +40,7 @@ export default async function CombinedRecommendationsPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <div className="flex items-center gap-2">
-            <Sparkles className="h-5 w-5 text-[#226192]" />
+          <div>
             <h1 className="text-2xl font-semibold tracking-tight">
               Combined Recommendations
             </h1>
@@ -75,80 +74,72 @@ export default async function CombinedRecommendationsPage() {
           {recommendations.map((rec) => {
             const partner = rec.partners[0];
             return (
-              <Card key={rec.id} className="p-5 sm:p-6 space-y-4">
-                <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-                  <div className="space-y-1.5">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <Badge variant="primary">
-                        {rec.combinedScore}% Overall Combination
+              <Card key={rec.id} className="p-4 sm:p-5 space-y-3">
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                  <div className="space-y-1">
+                    <div className="flex items-center gap-2">
+                      <Badge variant="primary" className="font-mono">
+                        {rec.combinedScore}% Combined
                       </Badge>
-                      <Badge variant="success">
-                        Combined Budget {formatINR(rec.combinedMaxBudget)}
-                      </Badge>
+                      <span className="text-xs text-[#4e5a66]">
+                        Combined budget {formatINR(rec.combinedMaxBudget)}
+                      </span>
                     </div>
-                    <h2 className="text-lg font-semibold pt-1">
-                      Team up with {partner.candidate.profile.full_name} →{" "}
-                      {rec.property.property.title}
+                    <h2 className="text-base font-semibold">
+                      {partner.candidate.profile.full_name} + {rec.property.property.title}
                     </h2>
-                    <p className="text-xs text-[#5a6672]">
-                      {rec.property.property.locality}, {rec.property.property.city} •{" "}
-                      {rec.property.property.bedrooms} BHK •{" "}
+                    <p className="text-xs text-[#4e5a66]">
+                      {rec.property.property.locality}, {rec.property.property.city} ·{" "}
+                      {rec.property.property.bedrooms} BHK ·{" "}
                       {rec.property.property.furnishing.replace(/_/g, " ")}
                     </p>
                   </div>
 
-                  <div className="rounded-xl bg-[#e6eff7] px-4 py-3 text-right shrink-0">
-                    <p className="text-xs text-[#1a4b73] font-medium">Your Est. Share</p>
-                    <p className="text-xl font-bold text-[#226192]">
+                  <div className="text-left sm:text-right shrink-0">
+                    <p className="font-mono text-lg font-bold text-[#226192]">
                       {formatINR(rec.userShare)}/mo
                     </p>
-                    <p className="text-[11px] text-[#3f4b57]">
+                    <p className="text-[11px] text-[#4e5a66]">
                       Partner: {formatINR(rec.partnerShares[0]?.share ?? 0)}/mo
                     </p>
                   </div>
                 </div>
 
-                <div className="grid gap-3 md:grid-cols-2">
-                  <div className="rounded-lg border border-[#dcd6ca] bg-[#faf8f4] p-3.5 space-y-1.5">
-                    <div className="flex items-center gap-1.5 text-xs font-semibold text-[#16222f]">
-                      <Users className="h-3.5 w-3.5 text-[#226192]" />
-                      Flatmate Compatibility ({rec.flatmateScore}%)
-                    </div>
-                    <p className="text-xs text-[#4c5864]">{rec.compatibilityExplanation}</p>
+                <div className="grid gap-3 md:grid-cols-2 border-t border-[#dcd6ca] pt-3 text-xs text-[#4e5a66]">
+                  <div>
+                    <span className="font-semibold text-[#16222f]">
+                      Flatmate ({rec.flatmateScore}%):{" "}
+                    </span>
+                    {rec.compatibilityExplanation}
                   </div>
-
-                  <div className="rounded-lg border border-[#dcd6ca] bg-[#faf8f4] p-3.5 space-y-1.5">
-                    <div className="flex items-center gap-1.5 text-xs font-semibold text-[#16222f]">
-                      <Building2 className="h-3.5 w-3.5 text-[#226192]" />
-                      Property &amp; Affordability ({rec.propertyScore}%)
-                    </div>
-                    <p className="text-xs text-[#4c5864]">{rec.propertyExplanation}</p>
+                  <div>
+                    <span className="font-semibold text-[#16222f]">
+                      Property ({rec.propertyScore}%):{" "}
+                    </span>
+                    {rec.propertyExplanation}
                   </div>
                 </div>
 
                 {rec.conflicts.length > 0 && (
-                  <div className="flex items-start gap-2 rounded-lg border border-[#fedf89] bg-[#fffaeb] p-3 text-xs text-[#b54708]">
-                    <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5" />
-                    <div>
-                      <span className="font-semibold">Things to discuss: </span>
-                      {rec.conflicts.join(" • ")}
-                    </div>
-                  </div>
+                  <p className="flex items-start gap-1.5 text-xs text-[#8f1d32]">
+                    <AlertTriangle className="h-3.5 w-3.5 shrink-0 mt-0.5" />
+                    <span>Discuss: {rec.conflicts.join(" · ")}</span>
+                  </p>
                 )}
 
-                <div className="flex flex-wrap gap-2 pt-1">
+                <div className="flex flex-wrap items-center gap-2 border-t border-[#dcd6ca] pt-3">
                   <Link href={`/flatmates/${partner.candidate.profile.id}`}>
                     <Button size="sm" variant="outline">
-                      View {partner.candidate.profile.full_name.split(" ")[0]}&apos;s Profile
+                      View {partner.candidate.profile.full_name.split(" ")[0]}
                     </Button>
                   </Link>
                   <Link href={`/properties/${rec.property.property.id}`}>
                     <Button size="sm" variant="outline">
-                      View Property Details
+                      View Property
                     </Button>
                   </Link>
                   <Link href={`/clash-report?partner=${partner.candidate.profile.id}`}>
-                    <Button size="sm">Generate Clash Report</Button>
+                    <Button size="sm">Clash Report</Button>
                   </Link>
                 </div>
               </Card>

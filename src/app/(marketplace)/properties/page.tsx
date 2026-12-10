@@ -173,7 +173,7 @@ export default function PropertyMarketplacePage() {
               prop.images[0]?.url ?? "/images/properties/prop-1.svg";
             return (
               <Card key={prop.id} className="overflow-hidden flex flex-col">
-                <div className="relative h-44 bg-[#efe9dc]">
+                <div className="relative h-40 bg-[#efe9dc]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={imgUrl}
@@ -183,29 +183,16 @@ export default function PropertyMarketplacePage() {
                     loading="lazy"
                     className="h-full w-full object-cover"
                   />
-                  <div className="absolute top-3 left-3 flex gap-1.5">
+                  <div className="absolute top-2.5 left-2.5">
                     <Badge variant={prop.listing_type === "rent" ? "primary" : "neutral"}>
-                      {prop.listing_type === "rent" ? "Rent" : "For Sale"}
+                      {prop.listing_type === "rent" ? "Rent" : "Sale"}
                     </Badge>
-                    {prop.verification_status === "flagged" ? (
-                      <Badge variant="danger">
-                        <ShieldAlert className="h-3 w-3" />
-                        Flagged ({prop.report_count})
-                      </Badge>
-                    ) : prop.verification_status === "pending" ? (
-                      <Badge variant="warning">Pending Check</Badge>
-                    ) : (
-                      <Badge variant="success">
-                        <ShieldCheck className="h-3 w-3" />
-                        Verified (Demo)
-                      </Badge>
-                    )}
                   </div>
                   <button
                     type="button"
                     onClick={() => toggleFavourite(prop.id)}
                     aria-label="Toggle favourite"
-                    className="absolute top-3 right-3 flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-[#3f4b57] hover:text-[#cb0e31] cursor-pointer"
+                    className="absolute top-2.5 right-2.5 flex h-8 w-8 items-center justify-center rounded-full bg-white/95 text-[#3f4b57] hover:text-[#cb0e31] cursor-pointer"
                   >
                     <Heart
                       className={`h-4 w-4 ${
@@ -215,31 +202,42 @@ export default function PropertyMarketplacePage() {
                   </button>
                 </div>
 
-                <div className="p-4 flex-1 flex flex-col justify-between space-y-3">
-                  <div className="space-y-1.5">
+                <div className="p-4 flex-1 flex flex-col justify-between space-y-2.5">
+                  <div className="space-y-1">
                     <div className="flex items-baseline justify-between gap-2">
-                      <span className="text-lg font-bold text-[#226192]">
+                      <span className="font-mono text-base font-bold text-[#226192]">
                         {formatINR(prop.price)}
                         {prop.listing_type === "rent" ? "/mo" : ""}
                       </span>
-                      <span className="text-xs text-[#5a6672]">
-                        {prop.bedrooms} BHK • {formatLabel(prop.furnishing)}
+                      <span className="text-xs text-[#4e5a66]">
+                        {prop.bedrooms} BHK · {formatLabel(prop.furnishing)}
                       </span>
                     </div>
-                    <h2 className="text-sm font-semibold line-clamp-2">{prop.title}</h2>
-                    <p className="flex items-center gap-1 text-xs text-[#5a6672]">
+                    <h2 className="text-sm font-semibold line-clamp-1">{prop.title}</h2>
+                    <p className="flex items-center gap-1 text-xs text-[#4e5a66]">
                       <MapPin className="h-3.5 w-3.5 shrink-0" />
                       {prop.locality}, {prop.city}
+                      {prop.verification_status === "flagged" ? (
+                        <span className="ml-auto inline-flex items-center gap-1 text-[#cb0e31] font-medium">
+                          <ShieldAlert className="h-3 w-3" /> Flagged
+                        </span>
+                      ) : prop.verification_status === "pending" ? (
+                        <span className="ml-auto text-[#8f3812]">Pending</span>
+                      ) : (
+                        <span className="ml-auto inline-flex items-center gap-1 text-[#2c3b00] font-medium">
+                          <ShieldCheck className="h-3 w-3" /> Verified
+                        </span>
+                      )}
                     </p>
                   </div>
 
-                  <div className="flex items-center justify-between border-t border-[#dcd6ca] pt-3">
-                    <span className="text-[11px] text-[#5a6672]">
-                      {prop.available_rooms} room(s) available
+                  <div className="flex items-center justify-between border-t border-[#dcd6ca] pt-2.5">
+                    <span className="text-[11px] text-[#4e5a66]">
+                      {prop.available_rooms} room(s) open
                     </span>
                     <Link href={`/properties/${prop.id}`}>
                       <Button size="sm" variant="outline">
-                        View Details
+                        Details
                       </Button>
                     </Link>
                   </div>

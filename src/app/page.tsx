@@ -2,16 +2,16 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import {
   ArrowRight,
-  Bot,
   Building2,
   CheckCircle2,
   Compass,
   FileWarning,
+  Layers,
+  MessageSquareText,
   ShieldCheck,
-  Sparkles,
   Users,
 } from "lucide-react";
-import { Badge, Button, Card } from "@/components/ui/primitives";
+import { Badge, Button } from "@/components/ui/primitives";
 import { getCurrentSession } from "@/lib/auth/session";
 import { getPublicEnv } from "@/config/env";
 
@@ -189,56 +189,48 @@ export default async function LandingPage() {
                 conflict prevention.
               </p>
             </div>
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
               {[
                 {
-                  icon: Bot,
+                  icon: MessageSquareText,
                   title: "Hinglish AI Onboarding",
                   desc: "Speak or type naturally in English, Hindi, or Hinglish. Review and edit extracted preferences before saving.",
-                  accent: "bg-[#e6eff7] text-[#226192]",
                 },
                 {
                   icon: Users,
                   title: "Deterministic Flatmate Engine",
                   desc: "Hard constraints filter deal-breakers first, followed by transparent weighted compatibility scoring.",
-                  accent: "bg-[#eef6c4] text-[#2c3b00]",
                 },
                 {
-                  icon: Sparkles,
+                  icon: Layers,
                   title: "Combined People + Place",
                   desc: "Matches compatible flatmate pairs with 2BHK/3BHK properties where combined budgets fit comfortably.",
-                  accent: "bg-[#fdf0ea] text-[#8f3812]",
                 },
                 {
                   icon: Building2,
                   title: "Rental & Sale Marketplace",
                   desc: "Owner and broker listings with smart filters, cost breakdowns, and direct messaging.",
-                  accent: "bg-[#e6eff7] text-[#226192]",
                 },
                 {
                   icon: FileWarning,
                   title: "Clash Report",
                   desc: "Spots quiet-hours, cleaning, or guest differences early and generates editable house rules.",
-                  accent: "bg-[#fff0f2] text-[#8f1d32]",
                 },
                 {
                   icon: ShieldCheck,
                   title: "Transparent Trust Badges",
                   desc: "Clear verification status, safety tips, reporting, blocking, and monthly harmony check-ins.",
-                  accent: "bg-[#eef6c4] text-[#2c3b00]",
                 },
               ].map((item) => {
                 const Icon = item.icon;
                 return (
-                  <Card key={item.title} className="p-5 space-y-2.5 bg-[#f4f1ea]/60">
-                    <div
-                      className={`flex h-9 w-9 items-center justify-center rounded-xl ${item.accent}`}
-                    >
-                      <Icon className="h-5 w-5" aria-hidden="true" />
+                  <div key={item.title} className="space-y-2 border-t border-[#dcd6ca] pt-4">
+                    <div className="flex items-center gap-2 text-[#226192]">
+                      <Icon className="h-4 w-4" aria-hidden="true" />
+                      <h3 className="text-sm font-semibold text-[#16222f]">{item.title}</h3>
                     </div>
-                    <h3 className="text-sm font-semibold">{item.title}</h3>
                     <p className="text-xs text-[#4e5a66] leading-relaxed">{item.desc}</p>
-                  </Card>
+                  </div>
                 );
               })}
             </div>

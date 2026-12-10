@@ -78,69 +78,53 @@ export default function FlatmatesDiscoveryPage() {
               v.phone_status === "verified";
 
             return (
-              <Card key={p.id} className="p-5 flex flex-col justify-between gap-4">
-                <div className="space-y-3">
+              <Card key={p.id} className="p-4 flex flex-col justify-between gap-3">
+                <div className="space-y-2">
                   <div className="flex items-start justify-between gap-3">
-                    <div className="flex items-center gap-3">
-                      <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#e6eff7] text-sm font-semibold text-[#226192]">
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#e6eff7] text-xs font-semibold text-[#226192]">
                         {p.full_name
                           .split(" ")
                           .slice(0, 2)
                           .map((n) => n[0])
                           .join("")}
                       </div>
-                      <div>
-                        <h2 className="text-base font-semibold">{p.full_name}</h2>
-                        <p className="text-xs text-[#5a6672]">
-                          {p.occupation ?? "Member"} • {p.preferred_city}
+                      <div className="min-w-0">
+                        <h2 className="text-sm font-semibold truncate">{p.full_name}</h2>
+                        <p className="text-xs text-[#4e5a66] truncate">
+                          {p.occupation ?? "Member"} · {p.preferred_city}
                         </p>
                       </div>
                     </div>
 
                     {m.hardFilterPassed ? (
-                      <Badge variant={m.score >= 80 ? "success" : "primary"}>
-                        {m.score}% Match
+                      <Badge variant={m.score >= 80 ? "success" : "primary"} className="font-mono shrink-0">
+                        {m.score}%
                       </Badge>
                     ) : (
-                      <Badge variant="danger">Filtered Out</Badge>
+                      <Badge variant="danger" className="shrink-0">Filtered</Badge>
                     )}
                   </div>
 
-                  <div className="flex flex-wrap gap-1.5">
-                    <Badge variant="neutral">
-                      Budget {formatINR(p.budget_min)}–{formatINR(p.budget_max)}
-                    </Badge>
-                    {p.community_names?.[0] && (
-                      <Badge variant="neutral">{p.community_names[0]}</Badge>
-                    )}
-                    {isVerified && (
-                      <Badge variant="success">Verified (Demo)</Badge>
-                    )}
-                  </div>
+                  <p className="text-xs text-[#4e5a66]">
+                    Budget {formatINR(p.budget_min)}–{formatINR(p.budget_max)}
+                    {p.community_names?.[0] ? ` · ${p.community_names[0]}` : ""}
+                    {isVerified ? " · Verified (Demo)" : ""}
+                  </p>
 
-                  {!m.hardFilterPassed && m.rejectionReasons.length > 0 && (
-                    <div className="flex items-start gap-2 rounded-lg border border-[#fecdca] bg-[#fef3f2] p-2.5 text-xs text-[#cb0e31]">
-                      <ShieldAlert className="h-4 w-4 shrink-0 mt-0.5" />
-                      <span>{m.rejectionReasons.join(" • ")}</span>
-                    </div>
-                  )}
-
-                  {m.sharedPreferences.length > 0 && (
-                    <div className="text-xs text-[#1a4b73] bg-[#e6eff7]/70 rounded-lg p-2.5">
-                      <span className="font-semibold">Shared: </span>
-                      {m.sharedPreferences.slice(0, 3).join(" • ")}
-                    </div>
-                  )}
-
-                  {m.potentialDifferences.length > 0 && (
-                    <div className="text-xs text-[#5a6672]">
-                      <span className="font-medium text-[#3f4b57]">Differences: </span>
-                      {m.potentialDifferences.slice(0, 2).join(" • ")}
-                    </div>
-                  )}
+                  {!m.hardFilterPassed && m.rejectionReasons.length > 0 ? (
+                    <p className="flex items-start gap-1.5 text-xs text-[#cb0e31]">
+                      <ShieldAlert className="h-3.5 w-3.5 shrink-0 mt-0.5" />
+                      <span>{m.rejectionReasons[0]}</span>
+                    </p>
+                  ) : m.sharedPreferences.length > 0 ? (
+                    <p className="text-xs text-[#16222f] line-clamp-1">
+                      {m.sharedPreferences.slice(0, 2).join(" · ")}
+                    </p>
+                  ) : null}
                 </div>
 
-                <div className="flex flex-wrap items-center gap-2 border-t border-[#dcd6ca] pt-3">
+                <div className="flex items-center gap-2 border-t border-[#dcd6ca] pt-2.5">
                   <Link href={`/flatmates/${p.id}`}>
                     <Button size="sm" variant="outline">
                       View Profile
@@ -155,7 +139,7 @@ export default function FlatmatesDiscoveryPage() {
                       {sentIds[p.id] ? (
                         <>
                           <CheckCircle2 className="h-3.5 w-3.5" />
-                          Request Sent
+                          Sent
                         </>
                       ) : (
                         <>

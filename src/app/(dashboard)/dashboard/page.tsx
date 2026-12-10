@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import {
   ArrowRight,
-  Bot,
   Building2,
   FileWarning,
+  Layers,
+  MessageSquareText,
   ShieldCheck,
-  Sparkles,
   Users,
 } from "lucide-react";
 import { requireSession } from "@/lib/auth/session";
@@ -89,7 +89,7 @@ export default async function DashboardPage() {
         <div className="flex flex-wrap gap-2">
           <Link href="/ai-assistant">
             <Button variant="outline" size="sm">
-              <Bot className="h-4 w-4" aria-hidden="true" />
+              <MessageSquareText className="h-4 w-4" aria-hidden="true" />
               Hinglish AI
             </Button>
           </Link>
@@ -105,7 +105,7 @@ export default async function DashboardPage() {
         <div className="lg:col-span-7 rounded-2xl bg-[#226192] p-6 text-white shadow-sm flex flex-col justify-between space-y-5">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <Sparkles className="h-5 w-5 text-[#bad62c]" aria-hidden="true" />
+              <Layers className="h-5 w-5 text-[#bad62c]" aria-hidden="true" />
               <h2 className="text-base font-semibold">Top Combined Match</h2>
             </div>
             <Link
@@ -172,7 +172,7 @@ export default async function DashboardPage() {
           <div className="rounded-2xl bg-[#ef8557] p-5 text-[#16222f] shadow-sm flex flex-col justify-between space-y-3">
             <div className="flex items-center justify-between">
               <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide">
-                <Bot className="h-4 w-4" aria-hidden="true" />
+                <MessageSquareText className="h-4 w-4" aria-hidden="true" />
                 NestCircle AI
               </span>
               <span className="rounded-md bg-[#16222f] px-2 py-0.5 text-[11px] font-medium text-white">

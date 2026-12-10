@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { AlertTriangle, CheckCircle2, FileWarning, Sparkles } from "lucide-react";
+import { AlertTriangle, CheckCircle2, FileWarning } from "lucide-react";
 import { Badge, Button, Card, Input, Select } from "@/components/ui/primitives";
 import { DEMO_IDS } from "@/lib/demo/seed-data";
 import type { ClashReport, FlatmateMatchResult } from "@/types/domain";
@@ -102,7 +102,6 @@ export default function ClashReportPage() {
           </Select>
         </div>
         <Button onClick={handleGenerate} disabled={loading}>
-          <Sparkles className="h-4 w-4" />
           {loading ? "Analyzing..." : "Generate Clash Report"}
         </Button>
       </Card>
