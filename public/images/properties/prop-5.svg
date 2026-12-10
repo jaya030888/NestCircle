@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" fill="#F5F2EC"/>
+  <rect x="90" y="90" width="620" height="320" rx="16" fill="#E3DDD0"/>
+  <rect x="130" y="130" width="240" height="170" rx="8" fill="#FFFFFF"/>
+  <rect x="155" y="155" width="190" height="90" rx="6" fill="#243447"/>
+  <rect x="410" y="130" width="260" height="240" rx="10" fill="#D0DDD4"/>
+  <rect x="440" y="165" width="200" height="20" rx="4" fill="#3B6E5C"/>
+  <rect x="440" y="205" width="160" height="16" rx="4" fill="#5D8C7B"/>
+  <rect x="440" y="240" width="180" height="16" rx="4" fill="#5D8C7B"/>
+  <rect x="130" y="325" width="240" height="45" rx="8" fill="#3B6E5C"/>
+  <text x="145" y="354" font-family="system-ui, sans-serif" font-size="16" font-weight="600" fill="#FFFFFF">High-Speed WiFi &amp; Study Desk</text>
+</svg>

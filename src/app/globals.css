@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+:root {
+  --background: #faf8f4;
+  --foreground: #16222f;
+  --surface: #ffffff;
+  --surface-muted: #f2ede3;
+  --border: #e3ddd1;
+  --primary: #245c4b;
+  --primary-hover: #1b473a;
+  --primary-soft: #e6f0ec;
+  --muted-foreground: #5a6672;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #245c4b;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
