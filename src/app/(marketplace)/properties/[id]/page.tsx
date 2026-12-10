@@ -91,7 +91,10 @@ export default async function PropertyDetailsPage({
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={img.url}
-                    alt={img.caption ?? prop.title}
+                    alt={img.caption ?? `${prop.title} in ${prop.locality}`}
+                    width={800}
+                    height={500}
+                    loading="lazy"
                     className="h-56 w-full object-cover"
                   />
                 </div>
@@ -110,7 +113,7 @@ export default async function PropertyDetailsPage({
             </div>
 
             <h1 className="text-2xl font-semibold">{prop.title}</h1>
-            <p className="flex items-center gap-1.5 text-sm text-[#5a6672]">
+            <p className="flex items-center gap-1.5 text-sm text-[#4e5a66]">
               <MapPin className="h-4 w-4" />
               {prop.address}, {prop.city}
             </p>
@@ -118,22 +121,22 @@ export default async function PropertyDetailsPage({
             <p className="text-sm text-[#3f4b57] leading-relaxed">{prop.description}</p>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 text-xs">
-              <div className="rounded-lg border border-[#dcd6ca] bg-[#faf8f4] p-3">
-                <p className="text-[#5a6672]">Bedrooms</p>
+              <div className="rounded-lg border border-[#dcd6ca] bg-[#f4f1ea] p-3">
+                <p className="text-[#4e5a66]">Bedrooms</p>
                 <p className="font-semibold text-sm mt-0.5">{prop.bedrooms} BHK</p>
               </div>
-              <div className="rounded-lg border border-[#dcd6ca] bg-[#faf8f4] p-3">
-                <p className="text-[#5a6672]">Bathrooms</p>
+              <div className="rounded-lg border border-[#dcd6ca] bg-[#f4f1ea] p-3">
+                <p className="text-[#4e5a66]">Bathrooms</p>
                 <p className="font-semibold text-sm mt-0.5">{prop.bathrooms}</p>
               </div>
-              <div className="rounded-lg border border-[#dcd6ca] bg-[#faf8f4] p-3">
-                <p className="text-[#5a6672]">Available Rooms</p>
+              <div className="rounded-lg border border-[#dcd6ca] bg-[#f4f1ea] p-3">
+                <p className="text-[#4e5a66]">Available Rooms</p>
                 <p className="font-semibold text-sm mt-0.5">
                   {prop.available_rooms} of {prop.total_occupancy}
                 </p>
               </div>
-              <div className="rounded-lg border border-[#dcd6ca] bg-[#faf8f4] p-3">
-                <p className="text-[#5a6672]">Available From</p>
+              <div className="rounded-lg border border-[#dcd6ca] bg-[#f4f1ea] p-3">
+                <p className="text-[#4e5a66]">Available From</p>
                 <p className="font-semibold text-sm mt-0.5 flex items-center gap-1">
                   <Calendar className="h-3.5 w-3.5" />
                   {formatShortDate(prop.available_from)}
@@ -158,7 +161,7 @@ export default async function PropertyDetailsPage({
         <div className="lg:col-span-4 space-y-4">
           <Card className="p-5 space-y-4">
             <div>
-              <p className="text-xs text-[#5a6672]">
+              <p className="text-xs text-[#4e5a66]">
                 {prop.listing_type === "rent" ? "Monthly Rent" : "Sale Price"}
               </p>
               <p className="text-2xl font-bold text-[#226192]">
@@ -166,7 +169,7 @@ export default async function PropertyDetailsPage({
                 {prop.listing_type === "rent" ? "/mo" : ""}
               </p>
               {prop.listing_type === "rent" && (
-                <p className="text-xs text-[#5a6672] mt-1">
+                <p className="text-xs text-[#4e5a66] mt-1">
                   Security Deposit: {formatINR(prop.security_deposit)} • Est.{" "}
                   {formatINR(Math.round(prop.price / Math.max(1, prop.total_occupancy)))}
                   /person
@@ -179,10 +182,10 @@ export default async function PropertyDetailsPage({
                 <ShieldCheck className="h-4 w-4 text-[#226192]" />
                 {prop.owner_name ?? "Verified Owner"}
               </div>
-              <p className="text-[#5a6672]">
+              <p className="text-[#4e5a66]">
                 Verification: {formatLabel(prop.verification_status)} (Demo)
               </p>
-              <p className="text-[#5a6672]">
+              <p className="text-[#4e5a66]">
                 Ownership Docs: {formatLabel(prop.ownership_doc_status)}
               </p>
             </div>

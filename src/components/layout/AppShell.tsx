@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
@@ -47,6 +47,15 @@ export function AppShell({ children, user, isDemoMode }: AppShellProps) {
   const pathname = usePathname();
   const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.key === "Escape") setMobileOpen(false);
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [mobileOpen]);
 
   async function handleLogout() {
     await fetch("/api/auth/logout", { method: "POST" });
@@ -140,6 +149,13 @@ export function AppShell({ children, user, isDemoMode }: AppShellProps) {
       </header>
 
       <div className="mx-auto flex w-full max-w-7xl flex-1 gap-6 px-4 py-6 sm:px-6">
+        {mobileOpen && (
+          <div
+            className="fixed inset-0 top-16 z-10 bg-[#16222f]/30 lg:hidden"
+            aria-hidden="true"
+            onClick={() => setMobileOpen(false)}
+          />
+        )}
         {/* Deep Editorial Blue Sidebar Rail */}
         {user && (
           <aside

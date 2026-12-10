@@ -88,7 +88,7 @@ export default function AddPropertyPage() {
     <div className="max-w-3xl space-y-6">
       <div>
         <h1 className="text-2xl font-semibold tracking-tight">Add Property Listing</h1>
-        <p className="text-sm text-[#5a6672] mt-1">
+        <p className="text-sm text-[#4e5a66] mt-1">
           Publish a rental or sale property to the NestCircle marketplace.
         </p>
       </div>

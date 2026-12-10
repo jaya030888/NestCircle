@@ -88,7 +88,7 @@ export function Input({
   return (
     <input
       className={cn(
-        "h-10 w-full rounded-xl border border-[#d5cec0] bg-white px-3 text-sm text-[#16222f] placeholder:text-[#7b8691] focus:border-[#226192] focus:outline-none focus:ring-2 focus:ring-[#226192]/15",
+        "h-10 w-full rounded-lg border border-[#d5cec0] bg-white px-3 text-sm text-[#16222f] placeholder:text-[#7b8691] focus:border-[#226192] focus:outline-none focus:ring-2 focus:ring-[#226192]/15",
         className
       )}
       {...props}
@@ -103,7 +103,7 @@ export function Select({
   return (
     <select
       className={cn(
-        "h-10 w-full rounded-xl border border-[#d5cec0] bg-white px-3 text-sm text-[#16222f] focus:border-[#226192] focus:outline-none focus:ring-2 focus:ring-[#226192]/15",
+        "h-10 w-full rounded-lg border border-[#d5cec0] bg-white px-3 text-sm text-[#16222f] focus:border-[#226192] focus:outline-none focus:ring-2 focus:ring-[#226192]/15",
         className
       )}
       {...props}
@@ -118,10 +118,58 @@ export function Textarea({
   return (
     <textarea
       className={cn(
-        "w-full rounded-xl border border-[#d5cec0] bg-white p-3 text-sm text-[#16222f] placeholder:text-[#7b8691] focus:border-[#226192] focus:outline-none focus:ring-2 focus:ring-[#226192]/15",
+        "w-full rounded-lg border border-[#d5cec0] bg-white p-3 text-sm text-[#16222f] placeholder:text-[#7b8691] focus:border-[#226192] focus:outline-none focus:ring-2 focus:ring-[#226192]/15",
         className
       )}
       {...props}
     />
+  );
+}
+
+export function FormField({
+  id,
+  label,
+  children,
+}: {
+  id: string;
+  label: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="space-y-1.5">
+      <label htmlFor={id} className="block text-xs font-medium text-[#3f4b57]">
+        {label}
+      </label>
+      {children}
+    </div>
+  );
+}
+
+export function Alert({
+  variant = "error",
+  className,
+  children,
+}: {
+  variant?: "error" | "success" | "warning";
+  className?: string;
+  children: React.ReactNode;
+}) {
+  const styles = {
+    error: "border-[#fecdca] bg-[#fef3f2] text-[#cb0e31]",
+    success: "border-[#bad62c] bg-[#eef6c4] text-[#2c3b00]",
+    warning: "border-[#fda2ac] bg-[#fff0f2] text-[#8f1d32]",
+  };
+  return (
+    <div
+      role="alert"
+      aria-live="polite"
+      className={cn(
+        "flex items-start gap-2 rounded-lg border p-3 text-xs",
+        styles[variant],
+        className
+      )}
+    >
+      {children}
+    </div>
   );
 }

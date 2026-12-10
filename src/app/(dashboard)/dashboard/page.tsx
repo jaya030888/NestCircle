@@ -224,7 +224,7 @@ export default async function DashboardPage() {
 
       {/* Bottom Two-Column Summary: Flatmates & Properties */}
       <div className="grid gap-6 lg:grid-cols-2">
-        <Card className="p-5 space-y-4">
+        <Card className="p-5 space-y-3">
           <div className="flex items-center justify-between">
             <h2 className="text-base font-semibold">Compatible Flatmates</h2>
             <Link
@@ -234,18 +234,18 @@ export default async function DashboardPage() {
               Browse all
             </Link>
           </div>
-          <div className="space-y-3">
+          <div className="divide-y divide-[#dcd6ca]">
             {flatmateMatches.map((m) => (
               <div
                 key={m.candidate.profile.id}
-                className="flex items-center justify-between gap-3 rounded-xl border border-[#dcd6ca] bg-[#f4f1ea]/70 p-3"
+                className="flex items-center justify-between gap-3 py-3 first:pt-1 last:pb-0"
               >
                 <div className="min-w-0">
                   <p className="text-sm font-semibold truncate">
                     {m.candidate.profile.full_name}
                   </p>
                   <p className="text-xs text-[#4e5a66] truncate">
-                    {m.candidate.profile.occupation} |{" "}
+                    {m.candidate.profile.occupation} ·{" "}
                     {formatINR(m.candidate.profile.budget_min)} to{" "}
                     {formatINR(m.candidate.profile.budget_max)}
                   </p>
@@ -265,7 +265,7 @@ export default async function DashboardPage() {
           </div>
         </Card>
 
-        <Card className="p-5 space-y-4">
+        <Card className="p-5 space-y-3">
           <div className="flex items-center justify-between">
             <h2 className="text-base font-semibold">Recommended Rentals</h2>
             <Link
@@ -275,16 +275,16 @@ export default async function DashboardPage() {
               Marketplace
             </Link>
           </div>
-          <div className="space-y-3">
+          <div className="divide-y divide-[#dcd6ca]">
             {propertyMatches.map((pm) => (
               <div
                 key={pm.property.id}
-                className="flex items-center justify-between gap-3 rounded-xl border border-[#dcd6ca] bg-[#f4f1ea]/70 p-3"
+                className="flex items-center justify-between gap-3 py-3 first:pt-1 last:pb-0"
               >
                 <div className="min-w-0">
                   <p className="text-sm font-semibold truncate">{pm.property.title}</p>
                   <p className="text-xs text-[#4e5a66] truncate">
-                    {pm.property.locality}, {pm.property.city} |{" "}
+                    {pm.property.locality}, {pm.property.city} ·{" "}
                     {formatINR(pm.property.price)}/mo
                   </p>
                 </div>

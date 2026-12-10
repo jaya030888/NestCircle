@@ -73,7 +73,7 @@ export default async function FlatmateProfilePage({
                 </Badge>
               )}
             </div>
-            <p className="text-sm text-[#5a6672]">
+            <p className="text-sm text-[#4e5a66]">
               {safeProfile.occupation ?? "Member"}
               {safeProfile.workplace_or_college
                 ? ` • ${safeProfile.workplace_or_college}`
@@ -81,7 +81,7 @@ export default async function FlatmateProfilePage({
               {safeProfile.age ? ` • ${safeProfile.age} yrs` : ""}
               {safeProfile.gender ? ` • ${safeProfile.gender}` : ""}
             </p>
-            <p className="text-xs text-[#5a6672]">
+            <p className="text-xs text-[#4e5a66]">
               {safeProfile.preferred_city} • Localities:{" "}
               {safeProfile.preferred_locations.join(", ") || "Flexible"} • Budget{" "}
               {formatINR(safeProfile.budget_min)}–{formatINR(safeProfile.budget_max)}
@@ -92,7 +92,7 @@ export default async function FlatmateProfilePage({
         </div>
 
         {safeProfile.short_intro && (
-          <p className="text-sm text-[#3f4b57] bg-[#faf8f4] border border-[#dcd6ca] rounded-lg p-3.5">
+          <p className="text-sm text-[#3f4b57] bg-[#f4f1ea] border border-[#dcd6ca] rounded-lg p-3.5">
             {safeProfile.short_intro}
           </p>
         )}
@@ -111,7 +111,7 @@ export default async function FlatmateProfilePage({
               key={item.label}
               className="rounded-lg border border-[#dcd6ca] bg-white p-3"
             >
-              <p className="text-[#5a6672]">{item.label}</p>
+              <p className="text-[#4e5a66]">{item.label}</p>
               <p className="font-semibold text-[#16222f] mt-0.5">{item.value}</p>
             </div>
           ))}
@@ -156,11 +156,28 @@ export default async function FlatmateProfilePage({
             </Link>
           </div>
 
-          <div className="grid gap-3 sm:grid-cols-4 text-xs">
+          <div className="grid gap-4 sm:grid-cols-2 text-xs">
             {Object.entries(match.breakdown).map(([k, val]) => (
-              <div key={k} className="rounded-lg bg-[#faf8f4] border border-[#dcd6ca] p-3">
-                <p className="text-[#5a6672] capitalize">{k}</p>
-                <p className="text-base font-semibold text-[#226192]">{val}%</p>
+              <div key={k} className="space-y-1.5">
+                <div className="flex items-center justify-between">
+                  <span className="font-medium text-[#3f4b57] capitalize">
+                    {k.replace(/([A-Z])/g, " $1")}
+                  </span>
+                  <span className="font-mono font-semibold text-[#226192]">{val}%</span>
+                </div>
+                <div
+                  role="progressbar"
+                  aria-label={`${k} compatibility`}
+                  aria-valuenow={val}
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  className="h-2 w-full rounded-full bg-[#f4f1ea] overflow-hidden"
+                >
+                  <div
+                    className="h-full rounded-full bg-[#226192]"
+                    style={{ width: `${val}%` }}
+                  />
+                </div>
               </div>
             ))}
           </div>
@@ -171,19 +188,19 @@ export default async function FlatmateProfilePage({
       <Card className="p-6 space-y-3">
         <h2 className="text-base font-semibold">Peer References</h2>
         {references.length === 0 ? (
-          <p className="text-xs text-[#5a6672]">No references yet.</p>
+          <p className="text-xs text-[#4e5a66]">No references yet.</p>
         ) : (
           <div className="space-y-3">
             {references.map((r) => (
               <div
                 key={r.id}
-                className="rounded-lg border border-[#dcd6ca] bg-[#faf8f4] p-3 text-xs space-y-1"
+                className="rounded-lg border border-[#dcd6ca] bg-[#f4f1ea] p-3 text-xs space-y-1"
               >
                 <div className="flex items-center justify-between">
                   <span className="font-semibold">{r.author_name ?? "Member"}</span>
                   <Badge variant="primary">{r.rating}/5</Badge>
                 </div>
-                <p className="text-[#5a6672]">{r.relationship_note}</p>
+                <p className="text-[#4e5a66]">{r.relationship_note}</p>
                 <p className="text-[#16222f]">{r.comment}</p>
               </div>
             ))}

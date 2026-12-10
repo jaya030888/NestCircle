@@ -43,7 +43,7 @@ export default function OwnerDashboardPage() {
               Owner &amp; Broker Portal
             </h1>
           </div>
-          <p className="text-sm text-[#5a6672] mt-1">
+          <p className="text-sm text-[#4e5a66] mt-1">
             Manage your rental and sale listings, occupancy, and verification status.
           </p>
         </div>
@@ -57,13 +57,13 @@ export default function OwnerDashboardPage() {
       </div>
 
       {loading ? (
-        <Card className="p-6 text-sm text-[#5a6672]">Loading your listings...</Card>
+        <Card className="p-6 text-sm text-[#4e5a66]">Loading your listings...</Card>
       ) : properties.length === 0 ? (
         <Card className="p-8 text-center space-y-3">
           <p className="text-sm font-medium">
             You have no property listings yet{userId ? "" : " (sign in as an Owner/Broker)"}.
           </p>
-          <p className="text-xs text-[#5a6672]">
+          <p className="text-xs text-[#4e5a66]">
             If you are a flat seeker who also owns a property, enable the Property Owner
             secondary role in Settings.
           </p>
@@ -101,7 +101,7 @@ export default function OwnerDashboardPage() {
                   </Badge>
                 </div>
                 <h2 className="text-base font-semibold">{p.title}</h2>
-                <p className="text-xs text-[#5a6672]">
+                <p className="text-xs text-[#4e5a66]">
                   {p.locality}, {p.city} • {formatINR(p.price)}
                   {p.listing_type === "rent" ? "/mo" : ""} • {p.bedrooms} BHK •{" "}
                   {p.available_rooms} room(s) available

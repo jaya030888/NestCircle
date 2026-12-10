@@ -145,7 +145,7 @@ export default function AIAssistantPage() {
         <h1 className="text-2xl font-semibold tracking-tight">
           NestCircle AI Assistant
         </h1>
-        <p className="text-sm text-[#5a6672] mt-1">
+        <p className="text-sm text-[#4e5a66] mt-1">
           Describe your ideal flat &amp; flatmate in English, Hindi, or Hinglish. Review
           and edit the structured preferences before saving.
         </p>
@@ -159,7 +159,7 @@ export default function AIAssistantPage() {
               key={idx}
               type="button"
               onClick={() => setInput(sample)}
-              className="rounded-full border border-[#dcd6ca] bg-[#faf8f4] px-3 py-1 text-xs text-[#3f4b57] hover:bg-[#efe9dc] cursor-pointer text-left"
+              className="rounded-full border border-[#dcd6ca] bg-[#f4f1ea] px-3 py-1 text-xs text-[#3f4b57] hover:bg-[#efe9dc] cursor-pointer text-left"
             >
               Sample {idx + 1}
             </button>
@@ -361,7 +361,7 @@ export default function AIAssistantPage() {
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
-            <div className="text-xs text-[#5a6672]">
+            <div className="text-xs text-[#4e5a66]">
               Deal-breakers:{" "}
               {extracted.deal_breakers.length > 0
                 ? extracted.deal_breakers.join(", ")

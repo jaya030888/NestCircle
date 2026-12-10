@@ -73,14 +73,14 @@ export default function OnboardingPage() {
   }
 
   if (loading || !profile || !prefs) {
-    return <Card className="p-6 text-sm text-[#5a6672]">Loading profile...</Card>;
+    return <Card className="p-6 text-sm text-[#4e5a66]">Loading profile...</Card>;
   }
 
   return (
     <div className="max-w-3xl space-y-6">
       <div>
         <h1 className="text-2xl font-semibold tracking-tight">Profile Onboarding</h1>
-        <p className="text-sm text-[#5a6672] mt-1">
+        <p className="text-sm text-[#4e5a66] mt-1">
           Set your budget, locations, lifestyle preferences, and hard deal-breakers.
         </p>
       </div>

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPolicyPage() {
   return (
-    <div className="min-h-screen bg-[#faf8f4] text-[#16222f]">
+    <div className="min-h-screen bg-[#f4f1ea] text-[#16222f]">
       <header className="border-b border-[#dcd6ca] bg-white">
         <div className="mx-auto flex h-16 max-w-4xl items-center justify-between px-4 sm:px-6">
           <Link href="/" className="flex items-center gap-2">
@@ -35,7 +35,7 @@ export default function PrivacyPolicyPage() {
         <div className="space-y-2">
           <Badge variant="warning">Owner Review Required Before Public Launch</Badge>
           <h1 className="text-3xl font-semibold tracking-tight">Privacy Policy</h1>
-          <p className="text-sm text-[#5a6672]">
+          <p className="text-sm text-[#4e5a66]">
             This policy reflects the actual data flows implemented in the NestCircle
             application.
           </p>

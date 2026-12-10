@@ -110,7 +110,7 @@ export default function ClashReportPage() {
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h2 className="text-lg font-semibold">Harmony &amp; Clash Analysis</h2>
-                <p className="text-xs text-[#5a6672]">
+                <p className="text-xs text-[#4e5a66]">
                   Generated via{" "}
                   {activeReport.generated_by === "gemini"
                     ? "Gemini AI"
@@ -146,42 +146,41 @@ export default function ClashReportPage() {
               </div>
             )}
 
-            <div className="space-y-3">
+            <div className="space-y-2">
               <h3 className="text-sm font-semibold">Potential Conflicts</h3>
               {activeReport.conflicts.length === 0 ? (
                 <p className="text-xs text-[#2c3b00]">
                   No major lifestyle conflicts detected!
                 </p>
               ) : (
-                activeReport.conflicts.map((c, idx) => (
-                  <div
-                    key={idx}
-                    className="rounded-lg border border-[#dcd6ca] bg-[#faf8f4] p-4 space-y-2"
-                  >
-                    <div className="flex items-center justify-between">
-                      <span className="text-sm font-semibold flex items-center gap-1.5">
-                        <AlertTriangle className="h-4 w-4 text-[#b54708]" />
-                        {c.area}
-                      </span>
-                      <Badge
-                        variant={
-                          c.severity === "high"
-                            ? "danger"
-                            : c.severity === "medium"
-                            ? "warning"
-                            : "neutral"
-                        }
-                      >
-                        {c.severity.toUpperCase()} SEVERITY
-                      </Badge>
+                <div className="divide-y divide-[#dcd6ca]">
+                  {activeReport.conflicts.map((c, idx) => (
+                    <div key={idx} className="py-3.5 first:pt-1 last:pb-0 space-y-1.5">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-sm font-semibold flex items-center gap-1.5">
+                          <AlertTriangle className="h-4 w-4 text-[#8f3812]" aria-hidden="true" />
+                          {c.area}
+                        </span>
+                        <Badge
+                          variant={
+                            c.severity === "high"
+                              ? "danger"
+                              : c.severity === "medium"
+                              ? "warning"
+                              : "neutral"
+                          }
+                        >
+                          {c.severity.toUpperCase()}
+                        </Badge>
+                      </div>
+                      <p className="text-xs text-[#3f4b57]">{c.explanation}</p>
+                      <p className="text-xs text-[#1a4b73]">
+                        <span className="font-semibold">Suggested Solution: </span>
+                        {c.suggestedResolution}
+                      </p>
                     </div>
-                    <p className="text-xs text-[#3f4b57]">{c.explanation}</p>
-                    <p className="text-xs text-[#1a4b73] bg-[#e6eff7]/70 rounded-md p-2">
-                      <span className="font-semibold">Suggested Solution: </span>
-                      {c.suggestedResolution}
-                    </p>
-                  </div>
-                ))
+                  ))}
+                </div>
               )}
             </div>
           </Card>
@@ -190,7 +189,7 @@ export default function ClashReportPage() {
           <Card className="p-6 space-y-4">
             <div>
               <h2 className="text-base font-semibold">Editable House Rules</h2>
-              <p className="text-xs text-[#5a6672]">
+              <p className="text-xs text-[#4e5a66]">
                 Customize any rule below and mark it agreed before signing a lease.
               </p>
             </div>
@@ -248,7 +247,7 @@ export default function ClashReportPage() {
           </Card>
         </div>
       ) : (
-        <Card className="p-8 text-center text-sm text-[#5a6672]">
+        <Card className="p-8 text-center text-sm text-[#4e5a66]">
           Select a flatmate above and click &ldquo;Generate Clash Report&rdquo; to preview
           conflicts and editable house rules.
         </Card>

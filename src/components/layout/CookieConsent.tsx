@@ -36,7 +36,7 @@ export function CookieConsent() {
     <aside
       role="region"
       aria-label="Cookie consent"
-      className="fixed bottom-4 left-4 right-4 z-50 mx-auto max-w-3xl rounded-xl border border-[#d8d1c4] bg-white p-4 shadow-lg sm:flex sm:items-center sm:justify-between sm:gap-4"
+      className="fixed bottom-16 sm:bottom-4 left-4 right-4 z-50 mx-auto max-w-3xl rounded-xl border border-[#d8d1c4] bg-white p-4 shadow-lg sm:flex sm:items-center sm:justify-between sm:gap-4"
     >
       <p className="text-xs text-[#3f4b57] leading-relaxed">
         NestCircle uses essential cookies to keep your session signed in. Optional

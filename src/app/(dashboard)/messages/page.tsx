@@ -117,13 +117,13 @@ export default function MessagesPage() {
               return (
                 <div
                   key={req.id}
-                  className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between rounded-lg border border-[#dcd6ca] bg-[#faf8f4] p-3 text-xs"
+                  className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between rounded-lg border border-[#dcd6ca] bg-[#f4f1ea] p-3 text-xs"
                 >
                   <div>
                     <p className="font-semibold text-sm">
                       {sender?.full_name ?? "NestCircle User"}
                     </p>
-                    <p className="text-[#5a6672]">{req.message}</p>
+                    <p className="text-[#4e5a66]">{req.message}</p>
                   </div>
                   <div className="flex gap-2">
                     <Button
@@ -152,9 +152,9 @@ export default function MessagesPage() {
       {/* Conversations & Thread */}
       <div className="grid gap-4 lg:grid-cols-12 min-h-[420px]">
         <Card className="lg:col-span-4 p-3 space-y-2">
-          <p className="px-2 text-xs font-semibold text-[#5a6672]">Conversations</p>
+          <p className="px-2 text-xs font-semibold text-[#4e5a66]">Conversations</p>
           {conversations.length === 0 ? (
-            <p className="px-2 text-xs text-[#5a6672]">
+            <p className="px-2 text-xs text-[#4e5a66]">
               No conversations yet. Connect with a flatmate or contact a property owner.
             </p>
           ) : (
@@ -170,13 +170,13 @@ export default function MessagesPage() {
                   className={`w-full rounded-lg p-3 text-left text-xs transition-colors cursor-pointer ${
                     activeConvId === conv.id
                       ? "bg-[#226192] text-white"
-                      : "bg-[#faf8f4] hover:bg-[#efe9dc] text-[#16222f]"
+                      : "bg-[#f4f1ea] hover:bg-[#efe9dc] text-[#16222f]"
                   }`}
                 >
                   <p className="font-semibold">{other?.full_name ?? "Conversation"}</p>
                   <p
                     className={`text-[11px] ${
-                      activeConvId === conv.id ? "text-white/80" : "text-[#5a6672]"
+                      activeConvId === conv.id ? "text-white/80" : "text-[#4e5a66]"
                     }`}
                   >
                     {other?.occupation ?? other?.role ?? "Member"}
@@ -234,7 +234,7 @@ export default function MessagesPage() {
               </form>
             </>
           ) : (
-            <p className="text-xs text-[#5a6672] m-auto">
+            <p className="text-xs text-[#4e5a66] m-auto">
               Select a conversation to view messages.
             </p>
           )}

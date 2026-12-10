@@ -48,14 +48,14 @@ export default function SettingsPage() {
   }
 
   if (!profile) {
-    return <Card className="p-6 text-sm text-[#5a6672]">Loading settings...</Card>;
+    return <Card className="p-6 text-sm text-[#4e5a66]">Loading settings...</Card>;
   }
 
   return (
     <div className="max-w-2xl space-y-6">
       <div>
         <h1 className="text-2xl font-semibold tracking-tight">Account &amp; Privacy Settings</h1>
-        <p className="text-sm text-[#5a6672] mt-1">
+        <p className="text-sm text-[#4e5a66] mt-1">
           Control what information is publicly visible on your flatmate profile and
           manage multi-role capabilities.
         </p>
@@ -128,7 +128,7 @@ export default function SettingsPage() {
             <Lock className="h-4 w-4 text-[#226192]" />
             <h2 className="text-base font-semibold">Privacy Controls</h2>
           </div>
-          <p className="text-xs text-[#5a6672]">
+          <p className="text-xs text-[#4e5a66]">
             These settings are enforced server-side before returning your profile to other users.
           </p>
           <div className="space-y-2 text-sm">
