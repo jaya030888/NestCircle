@@ -94,11 +94,13 @@ export default async function DashboardPage() {
       </div>
 
       {/* Bento Hero Grid */}
-      <div className="grid gap-5 lg:grid-cols-12">
+      <div className="grid gap-6 lg:grid-cols-12 items-stretch">
         {/* Featured Deep Editorial Blue Combined Match Card */}
-        <div className="lg:col-span-7 rounded-2xl bg-[#226192] p-6 text-white shadow-sm flex flex-col justify-between space-y-5">
+        <div className="lg:col-span-7 rounded-2xl bg-[#226192] p-6 text-white shadow-sm flex flex-col justify-between space-y-6">
           <div className="flex items-center justify-between gap-2">
-            <h2 className="text-base font-semibold">Top Combined Match</h2>
+            <span className="text-xs font-semibold uppercase tracking-wider text-white/75">
+              Top Combined Match
+            </span>
             <Link
               href="/recommendations"
               className="text-xs font-medium text-white/90 hover:text-white inline-flex items-center gap-1"
@@ -109,40 +111,42 @@ export default async function DashboardPage() {
 
           {topRec ? (
             <>
-              <div className="space-y-2">
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <p className="text-xl font-bold">
+              <div className="flex items-start justify-between gap-4">
+                <div className="space-y-1">
+                  <h2 className="text-xl font-bold leading-snug">
                     {topRec.partners.map((p) => p.candidate.profile.full_name).join(" + ")}
-                  </p>
-                  <span className="rounded-md bg-[#bad62c] px-2.5 py-0.5 font-mono text-xs font-bold text-[#16222f]">
-                    {topRec.combinedScore}% Combined
-                  </span>
+                  </h2>
+                  <p className="text-sm text-white/85">{topRec.property.property.title}</p>
                 </div>
-                <p className="text-sm text-white/85">{topRec.property.property.title}</p>
+                <span className="rounded-md bg-[#bad62c] px-2.5 py-1 font-mono text-xs font-bold text-[#16222f] shrink-0">
+                  {topRec.combinedScore}% Fit
+                </span>
               </div>
 
-              <div className="grid grid-cols-3 gap-3 rounded-xl bg-white/10 p-3.5 text-center">
+              <div className="grid grid-cols-3 gap-4 border-y border-white/15 py-4">
                 <div>
-                  <p className="text-[11px] text-white/75">Your Share</p>
-                  <p className="font-mono text-base font-bold text-[#ef8557]">
+                  <p className="text-xs text-white/70">Your Share</p>
+                  <p className="font-mono text-lg font-bold text-white mt-0.5">
                     {formatINR(topRec.userShare)}
+                    <span className="text-xs font-normal text-white/70">/mo</span>
                   </p>
                 </div>
                 <div>
-                  <p className="text-[11px] text-white/75">Flatmate Fit</p>
-                  <p className="font-mono text-base font-bold">{topRec.flatmateScore}%</p>
+                  <p className="text-xs text-white/70">Flatmate Fit</p>
+                  <p className="font-mono text-lg font-bold mt-0.5">{topRec.flatmateScore}%</p>
                 </div>
                 <div>
-                  <p className="text-[11px] text-white/75">Property Fit</p>
-                  <p className="font-mono text-base font-bold">{topRec.propertyScore}%</p>
+                  <p className="text-xs text-white/70">Property Fit</p>
+                  <p className="font-mono text-lg font-bold mt-0.5">{topRec.propertyScore}%</p>
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <p className="text-xs text-white/85 max-w-md">
-                  {topRec.propertyExplanation}
+              <div className="flex items-center justify-between gap-4">
+                <p className="text-xs text-white/80">
+                  Total rent {formatINR(topRec.totalRent)}/mo · Combined budget{" "}
+                  {formatINR(topRec.combinedMaxBudget)}
                 </p>
-                <Link href={`/properties/${topRec.property.property.id}`}>
+                <Link href={`/properties/${topRec.property.property.id}`} className="shrink-0">
                   <Button size="sm" variant="coral">
                     Inspect Place
                   </Button>
@@ -157,17 +161,16 @@ export default async function DashboardPage() {
           )}
         </div>
 
-        {/* Right Stacked Bento Cards */}
-        <div className="lg:col-span-5 grid gap-5">
-          {/* Calm AI Assistant Card */}
-          <Card className="p-5 border-l-4 border-l-[#ef8557] flex flex-col justify-between space-y-3">
+        {/* Right Stacked Cards */}
+        <div className="lg:col-span-5 flex flex-col justify-between gap-6">
+          {/* Clean AI Assistant Card */}
+          <Card className="p-6 flex flex-col justify-between space-y-4">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold uppercase tracking-wide text-[#4e5a66]">
+              <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#4e5a66]">
+                <span className="h-2 w-2 rounded-full bg-[#ef8557]" aria-hidden="true" />
                 NestCircle AI
               </span>
-              <span className="text-[11px] font-medium text-[#4e5a66]">
-                English · Hindi · Hinglish
-              </span>
+              <span className="text-xs text-[#4e5a66]">English · Hindi · Hinglish</span>
             </div>
             <p className="text-sm text-[#16222f] leading-relaxed">
               Update your budget, locality, and lifestyle constraints in one natural
@@ -183,27 +186,33 @@ export default async function DashboardPage() {
             </div>
           </Card>
 
-          {/* Warm Card: Clash Report & Trust */}
-          <Card className="p-5 grid grid-cols-2 gap-3">
+          {/* Clean Divider List: Clash Report & Trust */}
+          <Card className="divide-y divide-[#dcd6ca]">
             <Link
               href="/clash-report"
-              className="rounded-xl border border-[#dcd6ca] bg-[#f4f1ea] p-3.5 hover:bg-[#eae6de] transition-colors space-y-1.5"
+              className="flex items-center justify-between p-4 hover:bg-[#f4f1ea]/60 transition-colors rounded-t-2xl"
             >
-              <FileWarning className="h-5 w-5 text-[#cb0e31]" aria-hidden="true" />
-              <p className="text-sm font-semibold">Clash Report</p>
-              <p className="text-[11px] text-[#4e5a66]">
-                Spot conflicts &amp; house rules
-              </p>
+              <div className="flex items-center gap-3">
+                <FileWarning className="h-4 w-4 text-[#cb0e31] shrink-0" aria-hidden="true" />
+                <div>
+                  <p className="text-sm font-semibold">Clash Report</p>
+                  <p className="text-xs text-[#4e5a66]">Spot conflicts and edit house rules</p>
+                </div>
+              </div>
+              <ArrowRight className="h-4 w-4 text-[#4e5a66]" aria-hidden="true" />
             </Link>
             <Link
               href="/trust"
-              className="rounded-xl border border-[#dcd6ca] bg-[#f4f1ea] p-3.5 hover:bg-[#eae6de] transition-colors space-y-1.5"
+              className="flex items-center justify-between p-4 hover:bg-[#f4f1ea]/60 transition-colors rounded-b-2xl"
             >
-              <ShieldCheck className="h-5 w-5 text-[#226192]" aria-hidden="true" />
-              <p className="text-sm font-semibold">Trust Center</p>
-              <p className="text-[11px] text-[#4e5a66]">
-                Badges &amp; harmony check-ins
-              </p>
+              <div className="flex items-center gap-3">
+                <ShieldCheck className="h-4 w-4 text-[#226192] shrink-0" aria-hidden="true" />
+                <div>
+                  <p className="text-sm font-semibold">Trust Center</p>
+                  <p className="text-xs text-[#4e5a66]">Verification badges and monthly check-ins</p>
+                </div>
+              </div>
+              <ArrowRight className="h-4 w-4 text-[#4e5a66]" aria-hidden="true" />
             </Link>
           </Card>
         </div>
