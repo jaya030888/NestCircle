@@ -2,12 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import {
   ArrowRight,
-  Building2,
   FileWarning,
-  Layers,
   MessageSquareText,
   ShieldCheck,
-  Users,
 } from "lucide-react";
 import { requireSession } from "@/lib/auth/session";
 import { ProfileRepository } from "@/modules/profiles/repository";
@@ -70,16 +67,13 @@ export default async function DashboardPage() {
   const topRec = combinedRecs[0] ?? null;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       {/* Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <div className="flex items-center gap-2">
-            <h1 className="text-2xl font-bold tracking-tight">
-              Hi, {profile?.full_name.split(" ")[0] ?? "Friend"}
-            </h1>
-            {session.isDemoMode && <Badge variant="coral">Demo Mode</Badge>}
-          </div>
+          <h1 className="text-2xl font-bold tracking-tight">
+            Hi, {profile?.full_name.split(" ")[0] ?? "Friend"}
+          </h1>
           <p className="text-sm text-[#4e5a66] mt-0.5">
             {profile?.preferred_city} | Budget {formatINR(profile?.budget_min ?? 0)} to{" "}
             {formatINR(profile?.budget_max ?? 0)} |{" "}
@@ -104,10 +98,7 @@ export default async function DashboardPage() {
         {/* Featured Deep Editorial Blue Combined Match Card */}
         <div className="lg:col-span-7 rounded-2xl bg-[#226192] p-6 text-white shadow-sm flex flex-col justify-between space-y-5">
           <div className="flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
-              <Layers className="h-5 w-5 text-[#bad62c]" aria-hidden="true" />
-              <h2 className="text-base font-semibold">Top Combined Match</h2>
-            </div>
+            <h2 className="text-base font-semibold">Top Combined Match</h2>
             <Link
               href="/recommendations"
               className="text-xs font-medium text-white/90 hover:text-white inline-flex items-center gap-1"
@@ -168,30 +159,29 @@ export default async function DashboardPage() {
 
         {/* Right Stacked Bento Cards */}
         <div className="lg:col-span-5 grid gap-5">
-          {/* Coral Accent Card: AI Assistant */}
-          <div className="rounded-2xl bg-[#ef8557] p-5 text-[#16222f] shadow-sm flex flex-col justify-between space-y-3">
+          {/* Calm AI Assistant Card */}
+          <Card className="p-5 border-l-4 border-l-[#ef8557] flex flex-col justify-between space-y-3">
             <div className="flex items-center justify-between">
-              <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide">
-                <MessageSquareText className="h-4 w-4" aria-hidden="true" />
+              <span className="text-xs font-semibold uppercase tracking-wide text-[#4e5a66]">
                 NestCircle AI
               </span>
-              <span className="rounded-md bg-[#16222f] px-2 py-0.5 text-[11px] font-medium text-white">
-                English / Hindi / Hinglish
+              <span className="text-[11px] font-medium text-[#4e5a66]">
+                English · Hindi · Hinglish
               </span>
             </div>
-            <p className="text-sm font-medium leading-snug">
+            <p className="text-sm text-[#16222f] leading-relaxed">
               Update your budget, locality, and lifestyle constraints in one natural
               sentence.
             </p>
             <div>
               <Link href="/ai-assistant">
-                <Button size="sm" variant="primary">
+                <Button size="sm" variant="outline">
                   Open AI Assistant
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </Button>
               </Link>
             </div>
-          </div>
+          </Card>
 
           {/* Warm Card: Clash Report & Trust */}
           <Card className="p-5 grid grid-cols-2 gap-3">
@@ -223,10 +213,7 @@ export default async function DashboardPage() {
       <div className="grid gap-6 lg:grid-cols-2">
         <Card className="p-5 space-y-4">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <Users className="h-4 w-4 text-[#226192]" aria-hidden="true" />
-              <h2 className="text-base font-semibold">Compatible Flatmates</h2>
-            </div>
+            <h2 className="text-base font-semibold">Compatible Flatmates</h2>
             <Link
               href="/flatmates"
               className="text-xs font-medium text-[#226192] hover:underline"
@@ -267,10 +254,7 @@ export default async function DashboardPage() {
 
         <Card className="p-5 space-y-4">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <Building2 className="h-4 w-4 text-[#226192]" aria-hidden="true" />
-              <h2 className="text-base font-semibold">Recommended Rentals</h2>
-            </div>
+            <h2 className="text-base font-semibold">Recommended Rentals</h2>
             <Link
               href="/properties"
               className="text-xs font-medium text-[#226192] hover:underline"

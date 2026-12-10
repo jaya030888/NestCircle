@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useState } from "react";
-import { Check, MessageSquare, Send, X } from "lucide-react";
+import { Check, Send, X } from "lucide-react";
 import { Badge, Button, Card, Input } from "@/components/ui/primitives";
 import type { ChatMessage, ConnectionRequest, Conversation } from "@/types/domain";
 
@@ -99,13 +99,10 @@ export default function MessagesPage() {
   return (
     <div className="space-y-6">
       <div>
-        <div className="flex items-center gap-2">
-          <MessageSquare className="h-5 w-5 text-[#226192]" />
-          <h1 className="text-2xl font-semibold tracking-tight">
-            Connections &amp; Messages
-          </h1>
-        </div>
-        <p className="text-sm text-[#5a6672] mt-1">
+        <h1 className="text-2xl font-semibold tracking-tight">
+          Connections &amp; Messages
+        </h1>
+        <p className="text-sm text-[#4e5a66] mt-1">
           Accept flatmate requests and coordinate property visits securely.
         </p>
       </div>

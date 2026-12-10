@@ -2,7 +2,7 @@
 
 import React, { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { Building2, Heart, MapPin, Search, ShieldAlert, ShieldCheck } from "lucide-react";
+import { Heart, MapPin, Search, ShieldAlert, ShieldCheck } from "lucide-react";
 import { Badge, Button, Card, Input, Select } from "@/components/ui/primitives";
 import { formatINR, formatLabel } from "@/lib/utils/format";
 import type { Property } from "@/types/domain";
@@ -67,13 +67,10 @@ export default function PropertyMarketplacePage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <div className="flex items-center gap-2">
-            <Building2 className="h-5 w-5 text-[#226192]" />
-            <h1 className="text-2xl font-semibold tracking-tight">
-              Property Marketplace
-            </h1>
-          </div>
-          <p className="text-sm text-[#5a6672] mt-1">
+          <h1 className="text-2xl font-semibold tracking-tight">
+            Property Marketplace
+          </h1>
+          <p className="text-sm text-[#4e5a66] mt-1">
             Browse {total} rental and sale properties with transparent verification status.
           </p>
         </div>

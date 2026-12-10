@@ -56,16 +56,15 @@ export default function TrustAndVerificationPage() {
   }
 
   return (
-    <div className="max-w-4xl space-y-6">
+    <div className="max-w-4xl space-y-8">
       <div>
-        <div className="flex items-center gap-2">
-          <ShieldCheck className="h-5 w-5 text-[#226192]" />
+        <div className="flex flex-wrap items-center gap-2.5">
           <h1 className="text-2xl font-semibold tracking-tight">
             Trust &amp; Verification Center
           </h1>
           <Badge variant="warning">Simulated Demo Workflow</Badge>
         </div>
-        <p className="text-sm text-[#5a6672] mt-1">
+        <p className="text-sm text-[#4e5a66] mt-1">
           Transparent verification badges explaining what was checked. No private identity
           documents are stored or exposed publicly.
         </p>
@@ -75,7 +74,7 @@ export default function TrustAndVerificationPage() {
       {verification && (
         <Card className="p-6 space-y-4">
           <h2 className="text-base font-semibold">Your Verification Badges</h2>
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="divide-y divide-[#dcd6ca]">
             {[
               { key: "phone" as const, label: "Phone Number", status: verification.phone_status },
               { key: "email" as const, label: "Email Address", status: verification.email_status },
@@ -86,11 +85,11 @@ export default function TrustAndVerificationPage() {
               return (
                 <div
                   key={item.key}
-                  className="flex items-center justify-between rounded-lg border border-[#dcd6ca] bg-[#faf8f4] p-3.5"
+                  className="flex items-center justify-between py-3 first:pt-0 last:pb-0"
                 >
                   <div>
                     <p className="text-sm font-medium">{item.label}</p>
-                    <p className="text-xs text-[#5a6672]">{formatLabel(item.status)}</p>
+                    <p className="text-xs text-[#4e5a66]">{formatLabel(item.status)}</p>
                   </div>
                   {verified ? (
                     <Badge variant="success">
@@ -179,15 +178,15 @@ export default function TrustAndVerificationPage() {
           </div>
         </form>
 
-        <div className="space-y-2">
+        <div className="divide-y divide-[#dcd6ca]">
           {checkIns.map((c) => (
             <div
               key={c.id}
-              className="rounded-lg border border-[#dcd6ca] bg-[#faf8f4] p-3 text-xs flex items-center justify-between"
+              className="py-3 first:pt-0 last:pb-0 text-xs flex items-center justify-between"
             >
               <div>
                 <span className="font-semibold">{c.month_label}</span>
-                {c.notes && <p className="text-[#5a6672] mt-0.5">{c.notes}</p>}
+                {c.notes && <p className="text-[#4e5a66] mt-0.5">{c.notes}</p>}
               </div>
               <Badge variant="primary">Harmony {c.harmony_rating}/5</Badge>
             </div>

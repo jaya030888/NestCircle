@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { AlertTriangle, CheckCircle2, FileWarning } from "lucide-react";
+import { AlertTriangle, CheckCircle2 } from "lucide-react";
 import { Badge, Button, Card, Input, Select } from "@/components/ui/primitives";
 import { DEMO_IDS } from "@/lib/demo/seed-data";
 import type { ClashReport, FlatmateMatchResult } from "@/types/domain";
@@ -77,11 +77,8 @@ export default function ClashReportPage() {
   return (
     <div className="max-w-4xl space-y-6">
       <div>
-        <div className="flex items-center gap-2">
-          <FileWarning className="h-5 w-5 text-[#226192]" />
-          <h1 className="text-2xl font-semibold tracking-tight">AI Clash Report</h1>
-        </div>
-        <p className="text-sm text-[#5a6672] mt-1">
+        <h1 className="text-2xl font-semibold tracking-tight">Clash Report</h1>
+        <p className="text-sm text-[#4e5a66] mt-1">
           Identify potential roommate conflicts before moving in and co-create editable
           house rules.
         </p>

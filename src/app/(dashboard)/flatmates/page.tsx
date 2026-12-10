@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { CheckCircle2, ShieldAlert, UserPlus, Users } from "lucide-react";
+import { CheckCircle2, ShieldAlert, UserPlus } from "lucide-react";
 import { Badge, Button, Card } from "@/components/ui/primitives";
 import { formatINR } from "@/lib/utils/format";
 import type { FlatmateMatchResult } from "@/types/domain";
@@ -43,14 +43,11 @@ export default function FlatmatesDiscoveryPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <div className="flex items-center gap-2">
-            <Users className="h-5 w-5 text-[#226192]" />
-            <h1 className="text-2xl font-semibold tracking-tight">
-              Flatmate Discovery
-            </h1>
-          </div>
-          <p className="text-sm text-[#5a6672] mt-1">
-            Ranked deterministically using hard constraints + weighted lifestyle scores.
+          <h1 className="text-2xl font-semibold tracking-tight">
+            Flatmate Discovery
+          </h1>
+          <p className="text-sm text-[#4e5a66] mt-1">
+            Ranked deterministically using hard constraints and weighted lifestyle scores.
           </p>
         </div>
 
