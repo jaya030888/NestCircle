@@ -40,7 +40,7 @@ export default function FlatmatesDiscoveryPage() {
   }
 
   return (
-    <div className="max-w-4xl space-y-8">
+    <div className="max-w-4xl space-y-8 nc-enter">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight">
@@ -77,7 +77,7 @@ export default function FlatmatesDiscoveryPage() {
             return (
               <div
                 key={p.id}
-                className="p-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"
+                className="p-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between hover:bg-[#f4f1ea]/50 transition-colors duration-150"
               >
                 <div className="flex items-start gap-3.5 min-w-0">
                   <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#e6eff7] text-xs font-semibold text-[#226192]">

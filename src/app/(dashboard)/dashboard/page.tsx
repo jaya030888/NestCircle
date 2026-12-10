@@ -67,7 +67,7 @@ export default async function DashboardPage() {
   const topRec = combinedRecs[0] ?? null;
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-8 nc-enter">
       {/* Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
@@ -103,9 +103,13 @@ export default async function DashboardPage() {
             </span>
             <Link
               href="/recommendations"
-              className="text-xs font-medium text-white/90 hover:text-white inline-flex items-center gap-1"
+              className="group text-xs font-medium text-white/90 hover:text-white inline-flex items-center gap-1"
             >
-              View all <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              View all{" "}
+              <ArrowRight
+                className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
+                aria-hidden="true"
+              />
             </Link>
           </div>
 

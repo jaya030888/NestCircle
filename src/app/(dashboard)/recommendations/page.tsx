@@ -37,7 +37,7 @@ export default async function CombinedRecommendationsPage() {
     : [];
 
   return (
-    <div className="max-w-4xl space-y-8">
+    <div className="max-w-4xl space-y-8 nc-enter">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight">
@@ -74,7 +74,10 @@ export default async function CombinedRecommendationsPage() {
             const partnerShare = rec.partnerShares[0]?.share ?? 0;
 
             return (
-              <div key={rec.id} className="p-6 space-y-4">
+              <div
+                key={rec.id}
+                className="p-6 space-y-4 hover:bg-[#f4f1ea]/45 transition-colors duration-150"
+              >
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                   <div className="space-y-1">
                     <div className="flex items-center gap-2.5">

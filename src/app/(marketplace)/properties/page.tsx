@@ -173,8 +173,11 @@ export default function PropertyMarketplacePage() {
             const imgUrl =
               prop.images[0]?.url ?? "/images/properties/prop-1.svg";
             return (
-              <Card key={prop.id} className="overflow-hidden flex flex-col">
-                <div className="relative h-40 bg-[#efe9dc]">
+              <Card
+                key={prop.id}
+                className="group overflow-hidden flex flex-col transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(22,34,47,0.08)]"
+              >
+                <div className="relative h-40 bg-[#efe9dc] overflow-hidden">
                   <Link href={`/properties/${prop.id}`} className="block h-full w-full">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
@@ -183,7 +186,7 @@ export default function PropertyMarketplacePage() {
                       width={800}
                       height={500}
                       loading="lazy"
-                      className="h-full w-full object-cover"
+                      className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                     />
                   </Link>
                   <div className="absolute top-2.5 left-2.5">
@@ -195,7 +198,7 @@ export default function PropertyMarketplacePage() {
                     type="button"
                     onClick={() => toggleFavourite(prop.id)}
                     aria-label="Toggle favourite"
-                    className="absolute top-2.5 right-2.5 flex h-8 w-8 items-center justify-center rounded-full bg-white/95 text-[#3f4b57] hover:text-[#cb0e31] cursor-pointer"
+                    className="absolute top-2.5 right-2.5 flex h-8 w-8 items-center justify-center rounded-full bg-white/95 text-[#3f4b57] hover:text-[#cb0e31] active:scale-90 transition-all duration-150 cursor-pointer"
                   >
                     <Heart
                       className={`h-4 w-4 ${

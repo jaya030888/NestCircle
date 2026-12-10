@@ -12,6 +12,7 @@ import {
   Users,
 } from "lucide-react";
 import { Badge, Button } from "@/components/ui/primitives";
+import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
 import { getCurrentSession } from "@/lib/auth/session";
 import { getPublicEnv } from "@/config/env";
 
@@ -89,7 +90,7 @@ export default async function LandingPage() {
       <main id="main-content" className="flex-1">
         {/* Hero */}
         <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
-          <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
+          <div className="grid gap-10 lg:grid-cols-12 lg:items-center nc-enter">
             <div className="lg:col-span-7 space-y-6">
               <Badge variant="coral">
                 Flatmate + Property Discovery Platform
@@ -179,7 +180,7 @@ export default async function LandingPage() {
 
         {/* Core Pillars */}
         <section className="border-t border-[#dcd6ca] bg-white py-14">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <RevealOnScroll className="mx-auto max-w-6xl px-4 sm:px-6">
             <div className="mb-10 max-w-xl">
               <h2 className="text-2xl font-bold tracking-tight">
                 Built for real shared living
@@ -234,7 +235,7 @@ export default async function LandingPage() {
                 );
               })}
             </div>
-          </div>
+          </RevealOnScroll>
         </section>
       </main>
 
